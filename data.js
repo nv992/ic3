@@ -168,6 +168,17 @@ window.SITE_DATA = {
                       "reviewUrl": "quiz.html?q=splv3_12345678"
                     }
                   ]
+                },
+                {
+                  "title": "Chủ đề 2: Quản lý thông tin",
+                  "lessons": [
+                    {
+                      "nums": "9",
+                      "name": "Dữ liệu, thông tin, kiến thức",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv3/splv3_9.html",
+                      "reviewUrl": "quiz.html?q=splv3_9"
+                    }
+                  ]
                 }
               ]
             }
