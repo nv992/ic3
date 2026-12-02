@@ -165,7 +165,7 @@ window.SITE_DATA = {
                       "nums": "*",
                       "name": "Bài tổng hợp",
                       "lessonUrl": "",
-                      "reviewUrl": "quiz.html?q=splv3_12345678"
+                      "reviewUrl": "quiz.html?q=splv3_cd1"
                     }
                   ]
                 },
