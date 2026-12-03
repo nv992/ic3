@@ -17,7 +17,7 @@ window.SITE_DATA = {
               "docUrl": "",
               "topics": [
                 {
-                  "title": "Chủ đề 1: Cơ bản về công nghệ",
+                  "title": "Chủ đề 1: Căn bản về công nghệ",
                   "lessons": [
                     {
                       "nums": "1, 2",
@@ -50,10 +50,16 @@ window.SITE_DATA = {
                       "reviewUrl": "quiz.html?q=splv1_7"
                     },
                     {
-                      "nums": "*",
-                      "name": "Bài tập tổng hợp",
+                      "nums": "8",
+                      "name": "Mạng và Internet",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_8.html",
+                      "reviewUrl": "quiz.html?q=splv1_8"
+                    },
+                    {
+                      "nums": "**",
+                      "name": "Ôn tập: Căn bản về công nghệ",
                       "lessonUrl": "",
-                      "reviewUrl": "quiz.html?q=splv1_123456"
+                      "reviewUrl": "quiz.html?q=splv1_cd1"
                     },
                     {
                       "nums": "**",
