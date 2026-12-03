@@ -73,7 +73,7 @@ window.SITE_DATA = {
               "docUrl": "",
               "topics": [
                 {
-                  "title": "",
+                  "title": "Chủ đề 1: Căn bản về công nghệ",
                   "lessons": [
                     {
                       "nums": "1 + 2",
@@ -107,9 +107,15 @@ window.SITE_DATA = {
                     },
                     {
                       "nums": "**",
-                      "name": "Bài tập tổng hợp",
+                      "name": "Ôn tập: Căn bản về công nghệ",
                       "lessonUrl": "",
-                      "reviewUrl": "quiz.html?q=splv2_123456"
+                      "reviewUrl": "quiz.html?q=splv2_cd1"
+                    },
+                    {
+                      "nums": "**",
+                      "name": "Mini game",
+                      "lessonUrl": "",
+                      "reviewUrl": "https://nv992.github.io/ic3/climbing"
                     }
                   ]
                 }
