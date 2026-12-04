@@ -124,6 +124,17 @@ window.SITE_DATA = {
                       "reviewUrl": "https://nv992.github.io/ic3/climbing"
                     }
                   ]
+                },
+                {
+                  "title": "Chủ đề 2: Quản lý thông tin",
+                  "lessons": [
+                    {
+                      "nums": "9 + 10",
+                      "name": "Trình duyệt web",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv2/splv2_910.html",
+                      "reviewUrl": "quiz.html?q=splv2_910"
+                    }
+                  ]
                 }
               ]
             },
