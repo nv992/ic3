@@ -302,11 +302,24 @@ footer{color:var(--muted);font-weight:500}
 .ptab:disabled{background:var(--surface);color:#a2aac2;box-shadow:none;cursor:default}
 .psec .psh,.psec.done .psh{cursor:default;pointer-events:none}
 .psec.done .pst{display:none}
+
+/* ===== Banner bài học + Học lại ===== */
+.mission{margin-top:18px}
+.mban{display:flex;align-items:center;gap:22px;background:var(--c);color:#fff;border-radius:28px;padding:22px 26px;box-shadow:0 5px 0 var(--sh);margin-bottom:18px}
+.mbi{flex:none;width:80px;text-align:center;font-size:3.4rem;line-height:1}
+.mbt{flex:1;min-width:0}
+.mbt small{display:block;font-weight:700;letter-spacing:.06em;font-size:.8rem;opacity:.9}
+.mbt h2{margin:2px 0 6px;font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:800;line-height:1.2}
+.mbt p{margin:0;font-weight:500;font-size:.95rem;line-height:1.5;opacity:.95}
+.mre{flex:none;align-self:flex-start;font:inherit;font-weight:700;font-size:.92rem;background:#fff;color:var(--dk);border:0;border-radius:999px;padding:10px 20px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .15s}
+.mre:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.mre.ask{background:#fff3d1;color:#7a5200}
+@media(max-width:640px){.mban{flex-wrap:wrap;gap:14px;padding:18px}.mbi{width:56px;font-size:2.5rem}.mbt{flex:1 1 calc(100% - 80px)}.mre{width:100%;align-self:stretch}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="https://t3036.github.io/spark-lv1.html">⬅ Danh sách bài học</a>
+<a class="back" href="https://nv992.github.io/ic3/#/0/0/0" target="_top">← Danh sách bài học</a>
 <header class="hd">
   <h1>🦸 Biệt đội <span class="co">An toàn mạng</span></h1>
   <p class="hsub" id="hsub">Khối 3 · IC3 GS6 Spark Level 1 · Chủ đề An toàn bảo mật · Bài 9</p>
@@ -573,13 +586,14 @@ function cardsFor(m){
   }
   return cs;
 }
-M.forEach(function(m){
+var BAN={m1:{t:"Bắt nạt trực tuyến và cách ứng xử có trách nhiệm",d:"Trên mạng, lời nói cũng làm bạn buồn như ngoài đời. Cùng học cách bảo vệ mình và cư xử tử tế nhé!"},m2:{t:"Mật khẩu và dữ liệu cá nhân",d:"Mật khẩu như chìa khóa nhà em. Dữ liệu cá nhân như đồ quý trong nhà. Hãy giữ thật kỹ!"},m3:{t:"Bảo mật máy tính, thiết bị và tài khoản",d:"Máy tính và điện thoại cũng cần được chăm sóc và bảo vệ như đồ chơi yêu quý của em."},m4:{t:"Máy tính và sức khỏe",d:"Dùng máy tính rất vui, nhưng em cũng cần giữ mắt, lưng, tay thật khỏe. Cùng học cách nhé!"}};
+function buildM(m){
   var cards=cardsFor(m),K=cards.length,cur=0,unlocked=0,fin=[];
   var d=document.createElement("section");d.hidden=true;d.className="mission";d.id=m.id;d.style.setProperty("--c",m.c);
   var P=m.id==="m1"?{bg:"#ffe5df",dk:"#c8402a",sh:"#d9553a"}:{bg:"color-mix(in srgb,"+m.c+" 14%,#fff)",dk:"color-mix(in srgb,"+m.c+" 75%,#000)",sh:"color-mix(in srgb,"+m.c+" 75%,#000)"};
   d.style.setProperty("--bg",P.bg);d.style.setProperty("--dk",P.dk);d.style.setProperty("--sh",P.sh);
   var tail=m.id==="m1"?"Xong hết "+K+" thẻ là mở khóa phần chơi game!":"Xong hết "+K+" thẻ là mở khóa phần luyện tập!";
-  d.innerHTML='<h2 class="mt"><span class="ico">'+m.icon+'</span><span>'+m.title+'</span><span class="tick">⭐</span></h2><div class="body"><div class="eh"><i>📖</i>Em học · Thẻ ghi nhớ</div><p class="es">Lật thẻ, đọc, rồi trả lời đúng câu ⚡ Kiểm tra nhanh ở mặt sau để mở thẻ tiếp theo. '+tail+'</p><div class="deckbar"><span class="cnt"></span><div class="dots"></div></div><div class="deck"><button type="button" class="nav prev" aria-label="Thẻ trước">'+NAVL+'</button><div class="stage"></div><button type="button" class="nav next" aria-label="Thẻ sau">'+NAVR+'</button></div><p class="hint" aria-live="polite"></p>'+(TIPS[m.id]?'<div class="tip"><span class="ti">💡</span><p><b>Nhớ nhé:</b> '+TIPS[m.id]+'</p></div>':'')+'</div>';
+  d.innerHTML='<div class="mban"><span class="mbi">'+m.icon+'</span><div class="mbt"><small>BÀI '+(parseInt(m.id.slice(1),10)+8)+'</small><h2>'+BAN[m.id].t+'</h2><p>'+BAN[m.id].d+'</p></div><button type="button" class="mre">🔄 Học lại bài này</button></div><div class="body"><div class="eh"><i>📖</i>Em học · Thẻ ghi nhớ</div><p class="es">Lật thẻ, đọc, rồi trả lời đúng câu ⚡ Kiểm tra nhanh ở mặt sau để mở thẻ tiếp theo. '+tail+'</p><div class="deckbar"><span class="cnt"></span><div class="dots"></div></div><div class="deck"><button type="button" class="nav prev" aria-label="Thẻ trước">'+NAVL+'</button><div class="stage"></div><button type="button" class="nav next" aria-label="Thẻ sau">'+NAVR+'</button></div><p class="hint" aria-live="polite"></p>'+(TIPS[m.id]?'<div class="tip"><span class="ti">💡</span><p><b>Nhớ nhé:</b> '+TIPS[m.id]+'</p></div>':'')+'</div>';
   var prac=buildPrac(m,PR[m.id],K,function(){if(!got[m.id]){got[m.id]=1;save();render(true)}});d.appendChild(prac);
   var stage=d.querySelector(".stage"),dots=d.querySelector(".dots"),cnt=d.querySelector(".cnt"),hint=d.querySelector(".hint"),prev=d.querySelector(".prev"),next=d.querySelector(".next");
   var els=[],dotEls=[];
@@ -628,8 +642,18 @@ M.forEach(function(m){
   });
   prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
   go(0);
-  app.appendChild(d);
-});
+  var re=d.querySelector(".mre"),rt;
+  re.onclick=function(){
+    if(!re.classList.contains("ask")){re.classList.add("ask");re.textContent="❓ Bấm lần nữa để học lại";clearTimeout(rt);rt=setTimeout(function(){re.classList.remove("ask");re.textContent="🔄 Học lại bài này"},3500);return}
+    clearTimeout(rt);
+    var nd=buildM(m);nd.hidden=false;d.parentNode.replaceChild(nd,d);
+    delete got[m.id];save();m.cnt=0;render(false);
+    document.getElementById("msg").textContent="Học xong cả 4 bài là em trở thành thành viên của Biệt đội rồi nhé! 🎉";
+    nd.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  return d;
+}
+M.forEach(function(m){app.appendChild(buildM(m))});
 var tabsEl=document.getElementById("tabs"),tabEls=[];
 M.forEach(function(m,i){var t=document.createElement("button");t.type="button";t.className="tab";t.setAttribute("role","tab");t.style.setProperty("--c",m.c);
   t.innerHTML='<span class="tn">'+(i+9)+'</span><span class="tx"><span class="tl">'+m.icon+' Bài '+(i+9)+'</span><span class="ts">chưa làm</span></span>';
