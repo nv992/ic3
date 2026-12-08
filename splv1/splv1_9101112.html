@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thẻ học Bài 9–12 – An toàn bảo mật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--f:"Be Vietnam Pro","Inter","Segoe UI",system-ui,-apple-system,sans-serif;--navy:#12236b;--sun:#ffc933;--coral:#ff5a4e;--mint:#14a98c;--sky:#e8f1ff;--ink:#1d2540;--c:#3b6cff}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);font-size:18px;line-height:1.5;color:var(--ink);background:#fff8ec;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:1000px;margin:0 auto;padding:12px 2px}
+a.back{display:inline-block;color:var(--navy);font-weight:700;text-decoration:none;padding:6px 0}
+header{background:var(--navy);color:#fff;border-radius:24px;padding:24px 22px;margin:8px 0 18px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--sun);opacity:.9}
+h1{margin:0 0 4px;font-size:2rem;line-height:1.15;position:relative;z-index:1}
+.sub{margin:0;opacity:.85;font-size:.95rem;position:relative;z-index:1}
+.score{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.stars span{font-size:1.9rem;filter:grayscale(1) opacity(.45);transition:.3s}
+.stars span.on{filter:none;transform:scale(1.1)}
+#count{font-weight:800}
+#msg{margin:8px 0 0;position:relative;z-index:1;font-weight:700;color:var(--sun)}
+.mission{background:#fff;border-radius:22px;margin-bottom:14px;border:3px solid var(--c);overflow:hidden}
+.mission>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;background:var(--c);color:#fff}
+.mission>summary::-webkit-details-marker{display:none}
+.mission>summary:focus-visible{outline:4px solid var(--sun);outline-offset:-4px}
+.ico{font-size:1.8rem}
+.tick{margin-left:auto;font-size:1.5rem;filter:grayscale(1) opacity(.5)}
+.mission.done .tick{filter:none}
+.body{padding:16px 18px 20px}
+.body h3{margin:14px 0 4px;color:var(--c);font-size:1.15rem}
+.def{background:var(--sky);border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;margin:8px 0}
+.def b{color:var(--navy)}
+.ex{list-style:none;padding:0;margin:6px 0}
+.ex li{padding:4px 0 4px 30px;position:relative}
+.ex li:before{content:"👉";position:absolute;left:0}
+.ex.no li:before{content:"🚫"}
+.ex.yes li:before{content:"✅"}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:var(--sun);color:var(--navy);font-weight:700;border-radius:999px;padding:4px 14px}
+.quiz{margin-top:18px;border-top:3px dashed #c8d5f5;padding-top:6px}
+.q{margin:14px 0}
+.q p{margin:0 0 8px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:#fff;border:3px solid #c8d5f5;border-radius:14px;padding:10px 14px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--c)}
+.opt:focus-visible{outline:4px solid var(--sun)}
+.opt.ok{background:#d9f7ee;border-color:var(--mint)}
+.opt.bad{background:#ffe3e0;border-color:var(--coral)}
+.q.solved .opt:not(.ok){opacity:.5;pointer-events:none}
+.fb{min-height:1.4em;margin:6px 0 0;font-weight:700}
+.fb.ok{color:var(--mint)}.fb.bad{color:var(--coral)}
+.sc{background:#fff7dc;border:2px dashed var(--sun);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+footer{text-align:center;font-size:.85rem;color:#566;padding:14px 0 24px}
+@media(max-width:520px){h1{font-size:1.6rem}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header.hd{background:none;color:var(--ink);text-align:center;padding:0;margin:4px 0 16px;overflow:visible;border-radius:0}
+header.hd:after{display:none}
+.hd h1{font-family:var(--f);font-size:2.4rem;color:#2b2a45;margin:0}.hd h1 .co{color:#c8402a}
+.hsub{margin:4px 0 14px;color:#5b5a6e;font-weight:600;font-size:1rem}
+.pill{display:inline-block;background:#fff;border:2px solid #e9dfc8;border-radius:999px;padding:8px 22px;font-weight:800;font-size:1.05rem}
+.hd #msg{color:#c8402a;font-size:.95rem;margin:10px 0 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tab{font:inherit;display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #e9dfc8;border-radius:18px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink)}
+.tab[aria-selected=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.tab:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.tn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+.tx{display:flex;flex-direction:column;line-height:1.2}.tl{font-weight:800}.ts{font-size:.85rem;color:#6b6a80;font-weight:600}
+.mission{border:0;background:none;border-radius:0;margin:14px 0 0;overflow:visible}
+.mission[hidden]{display:none}
+.mt{margin:0 0 6px;display:flex;align-items:center;gap:10px;font-family:var(--f);font-weight:800;font-size:1.2rem;color:var(--dk)}
+.mission .body{background:transparent;padding:6px 0}
+@media(max-width:520px){.tabs{grid-template-columns:repeat(2,1fr)}.hd h1{font-size:1.8rem}}
+/* ===== Thẻ lật ===== */
+.mission .body{background:#fff8ec;padding:12px 2px 16px;font-family:var(--f)}
+.eh{display:flex;align-items:center;gap:10px;font-family:var(--f);font-weight:800;font-size:1.25rem;color:var(--ink)}
+.eh i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--c);display:grid;place-items:center;font-size:1.15rem}
+.es{margin:4px 0 8px;font-size:.9rem;font-weight:600;color:#5b5a6e;line-height:1.4}
+.deckbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 30px 8px}
+.cnt{font-weight:800;color:var(--dk);font-size:.95rem}
+.dots{display:flex;gap:7px}
+.dot{font:inherit;font-weight:800;font-size:.8rem;width:30px;height:30px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--c) 45%,#fff);background:transparent;color:var(--c);cursor:pointer;padding:0;line-height:1}
+.dot.open{border:2px solid var(--c);background:#fff}
+.dot.cur{background:var(--c);color:#fff}
+.dot:disabled{cursor:default}
+.deck{display:flex;align-items:center;gap:0}
+.nav{flex:none;width:28px;height:64px;border:0;background:none;color:var(--c);cursor:pointer;padding:0}
+.nav svg{width:100%;height:100%}
+.nav:disabled{color:#eadfd0;cursor:default}
+.nav:focus-visible,.dot:focus-visible,.read:focus-visible,.fl:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.stage{flex:1;min-width:0;perspective:1600px}
+.card{display:none;grid-template:1fr/1fr;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.card.show{display:grid}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bg);border:3px solid var(--c);border-radius:26px;box-shadow:0 6px 0 var(--sh);padding:20px 12px 14px;display:flex;flex-direction:column;min-height:440px;color:var(--ink)}
+.face.front{cursor:pointer}
+.face.back{transform:rotateY(180deg)}
+.ch{display:flex;align-items:center;gap:20px;margin-bottom:10px}
+.em{font-size:3rem;line-height:1}
+.ch h3{margin:0;font-family:var(--f);font-weight:800;font-size:1.65rem;color:#2b2a45;line-height:1.2}
+.cb{font-size:1.2rem;font-weight:600;line-height:1.55}
+.cb p{margin:6px 0}.cb ul:not(.ex){margin:8px 0;padding-left:26px}.cb li{margin:4px 0}
+.cb h3{font-size:1.1rem;color:var(--dk);margin:10px 0 4px}
+.hl{background:#fff;color:var(--dk);border-radius:8px;padding:2px 10px;font-weight:700}
+.face .def{background:rgba(255,255,255,.75);border-left-color:var(--c)}
+.read{align-self:center;margin-top:16px;font:inherit;font-family:var(--f);font-weight:800;font-size:1.05rem;background:var(--c);color:#fff;border:0;border-radius:16px;padding:8px 28px;cursor:pointer;box-shadow:0 5px 0 var(--sh)}
+.sp{flex:1;min-height:14px}
+.fl{align-self:center;font:inherit;font-family:var(--f);font-weight:800;font-size:1rem;background:none;border:0;color:var(--dk);cursor:pointer;padding:4px 10px}
+.qp{background:#fff;border-radius:18px;padding:14px 16px;margin-top:16px}
+.ql{margin:0 0 4px;font-family:var(--f);font-weight:800;font-size:.85rem;letter-spacing:.04em;color:var(--dk)}
+.qi{margin:10px 0 14px}
+.qt{margin:0 0 8px;font-weight:600;font-size:1.02rem;line-height:1.45}
+.o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-weight:700;font-size:1rem;color:var(--ink);background:#fffaf0;border:3px solid #e9dfc8;border-radius:16px;padding:9px 12px;margin-bottom:10px;cursor:pointer}
+.o i{flex:none;font-style:normal;width:32px;height:32px;border-radius:9px;background:var(--bg);color:var(--dk);display:grid;place-items:center;font-weight:800}
+.o.ok{border-color:#1f9d55}.o.ok i{background:#1f9d55;color:#fff}
+.o.bad{border-color:#e0483a}.o.bad i{background:#e0483a;color:#fff}
+.qi.solved .o{pointer-events:none}
+.fb2{border-radius:12px;padding:10px 14px;font-weight:600;line-height:1.4}
+.fb2.ok{background:#dcf5e6;color:#1b6b3a}.fb2.bad{background:#ffe3e0;color:#b3321f}
+.fb2:empty{display:none}
+.face.front{background:#fff;cursor:pointer;align-items:stretch}
+.cv{display:flex;align-items:center;gap:20px;margin-bottom:6px}
+.cv h3{margin:0;font-family:var(--f);font-weight:800;font-size:1.65rem;color:#2b2a45;line-height:1.15}
+.sub{margin:0;font-weight:700;color:#6b6a80}
+.fl0{text-align:center;font-family:var(--f);font-weight:800;color:var(--dk);padding:4px 10px}
+.rd{text-align:center}
+.card:not(.rev) .qp{display:none}.card.rev .rd{display:none}
+.phone{width:min(320px,100%);margin:10px auto;border:3px solid #2b2a45;border-radius:22px;overflow:hidden;background:#eef2f7;box-shadow:0 5px 0 #d6dbe6;font-size:.85rem}
+.ph{background:#3b82f6;color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px}.ph b{display:block;font-size:.95rem;line-height:1.2}.ph small{opacity:.9;font-size:.75rem}.bk{font-size:1.3rem;font-weight:800}
+.av{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.pb{padding:10px 12px}.mrow{display:flex;gap:8px;margin-bottom:8px}
+.av2{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}.a1{background:#ffd9a8}.a2{background:#bff0c0}
+.nm{display:block;color:#6b6a80;font-weight:700}.bub{background:#fff;border-radius:14px;padding:8px 12px;font-weight:500;font-size:.95rem;display:inline-block;margin:2px 0}
+.tm{display:block;color:#6b6a80;font-size:.7rem;font-weight:700}.seen{font-size:.75rem;color:#6b6a80;font-weight:600}
+.pi{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff}.plus{color:#7c5cd6;font-size:1.3rem;font-weight:800}
+.inp{flex:1;background:#eef2f7;border-radius:999px;padding:6px 12px;color:#8a90a0}
+.art{flex:1;display:flex;flex-direction:column;justify-content:center}
+.fr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+.fi{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:130px}
+.fe{font-size:3rem;line-height:1}.ft{font-weight:700;font-size:.9rem;line-height:1.2}
+.ar{color:var(--c);font-size:2rem;font-weight:800}
+.chipg{background:#dcf5e6;color:#1b6b3a;font-weight:800;border-radius:999px;padding:8px 16px}
+.sos{display:grid;place-items:center;width:52px;height:46px;border-radius:10px;background:linear-gradient(#ff5b8a,#f0346a);color:#fff;font-weight:800;font-size:1.2rem}
+.duo{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}.col{flex:1 1 250px;max-width:320px}.mk{text-align:center;font-size:2.2rem;line-height:1.2}
+.phone.sm{width:100%;margin:6px 0}.phone.sm .pb{min-height:170px}
+.mrow.me{justify-content:flex-end}.mrow.me .r{text-align:right}
+.bub.bl{background:#dbe7ff}.bub.gr{background:#d4f1de}.a3{background:#e8dcff}
+
+/* ===== Thẻ bài 10 ===== */
+.pw{width:fit-content;max-width:100%;margin:0 auto;border:3px solid #e9dfc8;border-radius:16px;background:#fffaf0;padding:12px 36px;text-align:center;font-family:var(--f);font-weight:800;font-size:1.9rem;letter-spacing:.18em;color:#2b2a45;overflow-wrap:anywhere}
+.pwc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}.pwc .chipg{padding:6px 14px;font-size:.95rem}
+.prof{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px}
+.pcard{display:flex;align-items:center;gap:14px;border:3px solid var(--c);border-radius:18px;background:#fff;padding:12px 16px}
+.pcard .pe{font-size:4rem;line-height:1}
+.pf div{display:flex;align-items:center;gap:8px;margin:5px 0;font-weight:600;white-space:nowrap}
+.bl2{display:inline-block;width:110px;height:20px;border-radius:6px;background:#cfc8ea}
+.pair{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:10px 0}
+.mini{position:relative;flex:1 1 230px;max-width:330px;border:3px solid #2b2a45;border-radius:20px;background:#fff;box-shadow:0 5px 0 #d6dbe6;padding:10px 14px 14px}
+.mini .mh{display:flex;align-items:center;gap:6px;font-weight:700;color:#6b6a80;font-size:.9rem;padding-bottom:6px;border-bottom:2px solid #eef0f5;margin-bottom:10px}
+.mini .mb{border-radius:14px;padding:10px 14px;font-weight:600;line-height:1.35}
+.mini .mb.no{background:#ffd9d9}.mini .mb.ok{background:#d4f1de}
+.mini .bd{position:absolute;top:-12px;right:-8px;font-size:2.2rem;line-height:1}
+.win{width:min(340px,100%);border:3px solid #2b2a45;border-radius:14px;background:#fff;overflow:hidden}
+.wt{display:flex;align-items:center;gap:8px;background:#3b3a4d;color:#fff;font-weight:700;padding:6px 12px}.wt:before{content:"";width:10px;height:10px;border-radius:50%;background:#ff6b5e}
+.wb{text-align:center;padding:12px 14px 16px;font-weight:600;line-height:1.5}.wb .gf{font-size:2.6rem;line-height:1}
+.wbtn{display:inline-block;margin-top:8px;background:#ff3b30;color:#fff;font-weight:800;border-radius:10px;padding:6px 20px}
+.tip{display:flex;align-items:center;gap:16px;background:#fff1b8;border:2px dashed #f3c53a;border-radius:20px;padding:14px 18px;margin-top:14px}.tip .ti{font-size:2rem;line-height:1}.tip p{margin:0;font-weight:600;line-height:1.4}
+.pstr{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:6px 0}
+.pn{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;text-align:center}
+.pp{position:relative;width:200px;max-width:100%;border:3px solid #e9dfc8;border-radius:18px;background:#f4f9ff}.pp svg{display:block;width:100%;height:auto}.pp .bd{position:absolute;top:-12px;right:-8px;font-size:2.2rem;line-height:1}
+.prac{margin-top:22px}
+.ph3{margin:0 0 8px;font-family:var(--f);font-weight:800;font-size:1.3rem;color:var(--dk)}
+.plock{margin:0;font-weight:800;color:var(--dk);background:#fff;border:2px dashed #e9dfc8;border-radius:16px;padding:12px 16px}.prac:not(.locked) .plock{display:none}.prac.locked .pbody{display:none}
+.keys2{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid #e9dfc8;border-radius:16px;padding:10px 14px;margin:8px 0 14px}.keys2 b{white-space:nowrap;font-weight:800}
+.dots2{flex:1;display:flex;gap:4px}.dt{flex:1;height:10px;border-radius:99px;background:#eadfd0}.dt.on{background:#ffb703}
+.psec{background:#fff;border:3px solid #e9dfc8;border-radius:24px;margin-bottom:14px;overflow:hidden}
+.psec:not(.done){border-color:var(--c);box-shadow:0 0 0 4px var(--bg)}.psec[hidden]{display:none}
+.psh{display:flex;gap:12px;align-items:center;padding:12px 14px}
+.psic{flex:none;width:42px;height:42px;border-radius:13px;background:var(--bg);display:grid;place-items:center;font-size:1.2rem}
+.psh b{display:block;line-height:1.3;font-weight:800}.psh small{color:#6b6a80;font-weight:600;font-size:.82rem}.pst{margin-left:auto;font-size:1.2rem}
+.psb{padding:0 14px 14px}
+.psec.done .psic{background:#dcf5e6}.psec.done .psh{cursor:pointer}.psec.done:not(.open) .psb{display:none}
+.psec.done .pnx,.psec.done .prt,.psec.done .pck,.psec.done .phn,.psec.done .prow{display:none}
+.pqt{font-weight:700;margin:0 0 10px;font-size:1.05rem;line-height:1.45}
+.pimg{display:block;max-width:240px;width:100%;border-radius:12px;border:2px solid #e9dfc8;margin:4px 0 10px}
+.pit{padding:8px 0}.pit>p{margin:0 0 8px;font-weight:600}
+.pos{display:flex;flex-direction:column;gap:8px}.pos.row{flex-direction:row;flex-wrap:wrap}
+.po{border:2px solid #e9dfc8;background:#fff;border-radius:12px;padding:8px 14px;text-align:left;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.po:hover:not(:disabled){border-color:var(--c);background:var(--bg)}
+.po.ok{background:#dcf5e6;border-color:#1f9d55;color:#1b6b3a}.po.no{background:#ffe3e0;border-color:#e0483a;color:#b3321f}.po:disabled{cursor:default}
+.pmsg{margin:12px 0 0;font-weight:700}.pex{display:block;margin:6px 0 12px;color:var(--ink);font-weight:600}
+.pbtn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:10px 20px;background:var(--c);color:#fff;box-shadow:0 3px 0 var(--sh);cursor:pointer;margin:6px 8px 0 0}
+.pbtn.g{background:var(--bg);color:var(--dk);box-shadow:0 3px 0 #eadfd0}.pbtn[hidden]{display:none}
+.pbox{display:grid;gap:8px;border:2px solid #e9dfc8;border-radius:18px;padding:10px;background:#fffaf0;margin-bottom:10px}
+.pi2{display:flex;gap:12px;align-items:center;width:100%;border:2px solid #e9dfc8;background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.pi2 b{flex:1;font-weight:600}.pi2 i{font-style:normal}.pi2.sel{border-color:var(--c);background:var(--bg)}.pi2.ok{border-color:#1f9d55;background:#dcf5e6}.pi2.no{border-color:#e0483a;background:#ffe3e0}
+.pfb{border:2px dashed #e9dfc8;border-radius:14px;padding:10px 14px;color:#6b6a80;margin:0 0 10px;font-weight:600}
+.pfb.good{border:2px solid #1f9d55;background:#dcf5e6;color:var(--ink)}.pfb.bad{border:2px solid #e0483a;background:#ffe3e0;color:var(--ink)}.pfb.hint{border:2px solid var(--c);color:var(--ink)}
+.pmh{color:#6b6a80;margin:0 0 10px;font-weight:600;font-size:.9rem}
+.pmt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}.pcol{display:grid;gap:8px;align-content:start}.plab{font-weight:800;color:#6b6a80;font-size:.8rem}
+.pmc{display:flex;gap:10px;align-items:center;width:100%;border:2px solid #e9dfc8;background:#fff;border-radius:14px;padding:10px 12px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.pmc b{flex:1;font-weight:600}.pmc.sel{border-color:var(--c);background:var(--bg);box-shadow:0 0 0 3px var(--bg)}.pmc.lk{border-color:var(--c);background:var(--bg)}
+.pmc.ok{border-color:#1f9d55;background:#dcf5e6}.pmc.no{border-color:#e0483a;background:#ffe3e0}
+.pbd{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.75rem;font-style:normal}.pbd:empty{display:none}
+.pmc.ok .pbd{background:#1f9d55}.pmc.no .pbd{background:#e0483a}
+.pdone{margin:12px 0 0;background:#fff3cc;color:#7a5200;font-weight:800;border-radius:16px;padding:12px 16px;text-align:center}.pdone[hidden]{display:none}
+@media(max-width:480px){.pmc{padding:8px 9px;font-size:.88rem;gap:6px}.pmt{gap:8px}}
+.hint{text-align:center;font-family:var(--f);font-weight:800;color:var(--dk);margin:16px 0 0;font-size:1rem}
+@media(max-width:520px){.nav{width:18px;height:48px}.deckbar{margin:0 18px 8px}.face{padding:16px 8px 12px;min-height:380px}.em{font-size:2.3rem}.ch{gap:12px}.ch h3{font-size:1.35rem}.cb{font-size:1.05rem}}
+
+/* ===== Giao diện hiện đại (theo index: phẳng, không kẻ khung, bóng mềm) ===== */
+:root{--ink:#1b2340;--muted:#6b7491;--surface:#f1f3f9;--surface2:#e7ebf6;--primary:#4f6bff;--primary2:#7a5cff;--primary-soft:#e9edff;--blue:#3b55e6;--shadow:0 10px 30px rgba(27,35,64,.07);--shadow-sm:0 2px 8px rgba(27,35,64,.08);--shadow-up:0 18px 40px rgba(27,35,64,.13)}
+body{background:#f4f6fb;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid rgba(79,107,255,.55)!important;outline-offset:2px}
+a.back{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:999px;padding:9px 20px;box-shadow:var(--shadow-sm);font-weight:600;font-size:15px;transition:transform .15s,box-shadow .15s}
+a.back:hover{transform:translateX(-2px);box-shadow:0 6px 16px rgba(27,35,64,.12)}
+.hd h1{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800;letter-spacing:-.5px;color:var(--ink)}.hd h1 .co{color:var(--primary)}
+.hsub{color:var(--muted);font-weight:500;font-size:.95rem}
+.pill{border:0;box-shadow:var(--shadow-sm);font-weight:700;font-size:1rem}
+.hd #msg{color:var(--primary);font-weight:600}
+.tabs{gap:12px}
+.tab{border:0;border-radius:20px;box-shadow:var(--shadow-sm);padding:12px 14px;transition:transform .15s,box-shadow .15s,background .15s}
+.tab:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.tab[aria-selected=true]{background:color-mix(in srgb,var(--c) 16%,#fff);box-shadow:var(--shadow-up)}
+.tl{font-weight:700}.ts{color:var(--muted);font-weight:500}
+.mt{font-weight:800;font-size:1.15rem}
+.mission .body{background:transparent;padding:12px 2px 16px}
+.eh{font-weight:700;font-size:1.1rem}
+.eh i{border-radius:12px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 40%,#fff));box-shadow:0 4px 10px color-mix(in srgb,var(--c) 35%,transparent)}
+.es{color:var(--muted);font-weight:500;font-size:.88rem}
+.deckbar{margin:0 40px 10px}
+.cnt{font-weight:700;color:var(--dk)}
+.dot{border:0;background:var(--surface);color:#a2aac2;box-shadow:none;font-weight:700}
+.dot.open{background:#fff;color:var(--c);box-shadow:var(--shadow-sm)}
+.dot.cur{background:var(--c);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.deck{gap:6px}
+.nav{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);padding:8px;transition:transform .15s,box-shadow .15s}
+.nav:hover:not(:disabled){transform:scale(1.08);box-shadow:var(--shadow)}
+.nav:disabled{background:var(--surface);color:#c9d0e4;box-shadow:none}
+.face{border:0;border-radius:24px;box-shadow:var(--shadow);min-height:420px}
+.face.front{background:#fff}
+.em{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:20px;font-size:2.1rem;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#fff),color-mix(in srgb,var(--c) 8%,#fff));box-shadow:var(--shadow-sm)}
+.ch,.cv{gap:16px}
+.ch h3,.cv h3{font-size:1.4rem;font-weight:800;color:var(--ink)}
+.sub{font-weight:500;color:var(--muted);font-size:.92rem}
+.cb{font-size:1.05rem;font-weight:500;line-height:1.6}
+.cb b{font-weight:700}
+.hl{background:#fff;color:var(--dk);font-weight:600;box-shadow:var(--shadow-sm)}
+.fe{font-size:2.8rem}.ft{font-weight:600;font-size:.88rem}
+.ar{color:var(--c)}
+.chipg{background:#dcf7e8;color:#157a47;font-weight:700}
+.fl0{align-self:center;background:var(--surface);color:var(--dk);border-radius:999px;padding:8px 22px;font-weight:600;font-size:.92rem}
+.fl{background:#fff;border-radius:999px;padding:7px 20px;box-shadow:var(--shadow-sm);font-weight:600;font-size:.92rem}
+.read{border-radius:999px;font-weight:600;padding:10px 30px;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 40%,transparent)}
+.qp{border-radius:20px;box-shadow:var(--shadow-sm);padding:16px 18px}
+.ql{font-weight:700;color:var(--dk)}
+.qt{font-weight:600}
+.o,.po,.pi2,.pmc{border-color:transparent;background:var(--surface);border-radius:16px;font-weight:600;transition:transform .12s,box-shadow .15s,background .15s}
+.o:hover,.pi2:hover,.pmc:hover{box-shadow:var(--shadow-sm)}
+.o i{background:color-mix(in srgb,var(--c) 16%,#fff);border-radius:10px}
+.o.ok,.po.ok,.pi2.ok,.pmc.ok{background:#e1f7ea}
+.o.bad,.po.no,.pi2.no,.pmc.no{background:#ffe6e2}
+.fb2{border-radius:14px;font-weight:500}
+.phone,.mini,.win,.pcard,.pp{border:0;box-shadow:var(--shadow)}
+.mini .mh{border-bottom-color:var(--surface)}
+.mini .mb{font-weight:500}
+.pw{border:0;background:var(--surface);font-size:1.6rem;font-weight:800;box-shadow:none}
+.bl2{background:var(--surface2)}
+.pp{background:#f4f7ff}
+.tip{border:0;background:#fff3d1;border-radius:20px;box-shadow:var(--shadow-sm)}
+.tip p{font-weight:500}.tip p b{font-weight:700}
+.hint{font-weight:600;color:var(--muted);font-size:.92rem}
+.prac{margin-top:28px}
+.ph3{font-weight:800;font-size:1.2rem;color:var(--ink)}
+.plock{border:0;background:#fff;box-shadow:var(--shadow-sm);font-weight:600;color:var(--muted)}
+.keys2{border:0;box-shadow:var(--shadow-sm);border-radius:18px}
+.dt{background:var(--surface2)}
+.psec{border:0;border-radius:24px;box-shadow:var(--shadow)}
+.psec:not(.done){box-shadow:var(--shadow-up)}
+.psic{border-radius:14px;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.psh b{font-weight:700}.psh small{font-weight:500;color:var(--muted)}
+.pqt{font-weight:600}
+.pimg{border:0;box-shadow:var(--shadow-sm)}
+.pbox{border:0;background:var(--surface);border-radius:18px}
+.pfb{border:0;background:var(--surface);border-radius:14px;font-weight:500}
+.pfb.good{border:0;background:#e1f7ea}.pfb.bad{border:0;background:#ffe6e2}.pfb.hint{border:0;background:var(--primary-soft)}
+.pmc.sel,.pmc.lk,.pi2.sel,.po:hover:not(:disabled){background:color-mix(in srgb,var(--c) 12%,#fff)}
+.pbtn{border-radius:999px;font-weight:600;padding:10px 24px;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 38%,transparent)}
+.pbtn.g{background:var(--surface);color:var(--dk);box-shadow:none}
+.pdone{border-radius:999px;font-weight:700}
+footer{color:var(--muted);font-weight:500}
+@media(max-width:520px){.deckbar{margin:0 30px 10px}.nav{width:26px;height:26px;padding:6px}.em{width:52px;height:52px;font-size:1.7rem;border-radius:16px}.ch h3,.cv h3{font-size:1.2rem}.cb{font-size:1rem}.pw{font-size:1.25rem;padding:10px 18px}}
+
+/* ===== Luyện tập dạng tab (không thả xuống) ===== */
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ptab{font:inherit;font-weight:600;font-size:.92rem;border:0;border-radius:999px;padding:8px 18px;background:#fff;color:var(--muted);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .12s,box-shadow .15s}
+.ptab:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--shadow)}
+.ptab.done{color:#157a47}
+.ptab.cur{background:var(--c);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.ptab:disabled{background:var(--surface);color:#a2aac2;box-shadow:none;cursor:default}
+.psec .psh,.psec.done .psh{cursor:default;pointer-events:none}
+.psec.done .pst{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="https://t3036.github.io/spark-lv1.html">⬅ Danh sách bài học</a>
+<header class="hd">
+  <h1>🦸 Biệt đội <span class="co">An toàn mạng</span></h1>
+  <p class="hsub" id="hsub">Khối 3 · IC3 GS6 Spark Level 1 · Chủ đề An toàn bảo mật · Bài 9</p>
+  <div class="pill">⭐ <span id="count">0 / 4</span> bài đã có sao</div>
+  <p id="msg">Học xong cả 4 bài là em trở thành thành viên của Biệt đội rồi nhé! 🎉</p>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Chọn bài"></nav>
+<main id="app"></main>
+<footer>IIG Việt Nam · IC3 GS6 Spark Level 1 · Bài 9–12</footer>
+</div>
+
+<script>
+var M=[
+{id:"m1",icon:"💬",title:"Bài 9: Bắt nạt trực tuyến và ứng xử có trách nhiệm",c:"#ff7a59",
+html:`<h3>1. Bắt nạt trực tuyến</h3>
+<div class="def"><b>Bắt nạt trực tuyến (Cyberbullying)</b> là việc sử dụng công nghệ kĩ thuật số để gây ác ý với người khác.</div>
+<ul class="ex no"><li>Đăng bình luận tiêu cực trên bài đăng của ai đó.</li><li>Gửi tin nhắn ác ý cho ai đó trên phương tiện truyền thông xã hội.</li></ul>
+<div class="def" style="border-color:#ff8a3d"><b>Digital Drama</b> là những xung đột và tranh cãi hằng ngày xảy ra giữa bạn bè hoặc người quen thông qua trực tuyến hoặc qua tin nhắn gây tổn thương, tin ác ý, tin đồn, hình ảnh thêu dệt, ...</div>
+<h3>2. Một số mối nguy hiểm khác</h3>
+<div class="chips"><span class="chip">Scammer</span><span class="chip">Catfishing</span><span class="chip">Hacker</span></div>
+<div class="def"><b>Scammer</b> là kẻ lừa đảo.</div>
+<div class="def"><b>Catfishing</b> là hành vi lừa đảo bằng cách giả mạo người khác để đánh cắp thông tin cá nhân hoặc tiền trên trực tuyến.</div>
+<div class="def"><b>Hacker</b> là người sử dụng kĩ năng máy tính để xâm nhập vào hệ thống để sửa đổi hoặc đánh cắp thông tin.</div>
+<h3>3. Phương tiện truyền thông</h3>
+<div class="def"><b>Phương tiện truyền thông (Media)</b> là công cụ, cách thức truyền tải thông tin cụ thể đến với mọi người.</div>
+<div class="chips"><span class="chip">Internet</span><span class="chip">Ti vi (Television)</span><span class="chip">Báo (Newspapers)</span><span class="chip">Tạp chí (Magazines)</span><span class="chip">Radio</span></div>
+<ul class="ex yes"><li>Sử dụng một cách <b>lành mạnh, chất lượng</b> giúp em phát triển toàn diện.</li><li>Sử dụng với thời gian <b>vừa phải, cân bằng</b> với sinh hoạt hằng ngày cùng bạn bè, gia đình,…</li></ul>
+<h3>4. AI trong giao tiếp trực tuyến</h3>
+<div class="def">AI có thể <b>giúp tạo</b> câu văn, bình luận, tin nhắn, tiêu đề hoặc hình ảnh. Hãy mô tả rõ ràng điều em cần, AI sẽ <b>gợi ý</b> nhanh hơn. Sau đó, em <b>nên chỉnh sửa</b> để nội dung đúng ý của mình.</div>
+<ul class="ex yes"><li>"Bạn ơi, mình nghĩ chúng ta nên nói chuyện nhẹ nhàng hơn nhé! 🥰"</li><li>"Mình rất thích ý tưởng của bạn, có thể chia sẻ thêm được không? 👍"</li></ul>
+<div class="chips"><span class="chip">🚫 Trêu chọc / Xúc phạm</span><span class="chip">🚫 Chế giễu</span><span class="chip">🚫 Bịa chuyện</span></div>
+<div class="def"><b>Nhớ nhé:</b> Người dùng chịu <b>trách nhiệm</b> với nội dung mình gửi, kể cả khi có AI hỗ trợ.</div>
+<p><b>Trước khi đăng, gửi hoặc chia sẻ, em tự hỏi:</b> Nội dung này có đúng không? Có làm ai buồn không? Có tiết lộ thông tin riêng tư không? Em có sẵn sàng chịu trách nhiệm không?</p>`,
+qs:[
+{q:"Tùy chọn nào là ví dụ về bắt nạt trực tuyến?",o:["Đăng tin nhắn ác ý về ai đó trên phương tiện truyền thông xã hội","Thích một bài đăng của một người bạn trực tuyến","Bị bỏ rơi khỏi cuộc trò chuyện vào bữa trưa","Tạo niềm vui cho một người bạn cùng lớp vào giờ ra chơi"],a:0,e:"Tin nhắn ác ý nhằm làm tổn thương người khác là bắt nạt trực tuyến."},
+{q:"Một người lạ đăng bình luận tiêu cực về bạn An. Bạn ấy xóa đi nhưng người đó lại viết bình luận ác ý hơn. Hành động đó được gọi là gì?",o:["Một kẻ lừa đảo (Scammer)","Một Hacker","Bắt nạt trực tuyến (Cyberbully)","Một người mạo danh - lừa đảo (Catfishing)"],a:2,e:"Liên tục viết bình luận ác ý để gây tổn thương là bắt nạt trực tuyến."},
+{q:"Việc ai đó sử dụng công nghệ để gây ác ý với người khác được gọi là gì?",o:["Là một người ngoài cuộc","Bắt nạt trực tuyến","Là một người bênh vực","Trolling"],a:1,e:"Đó là định nghĩa của bắt nạt trực tuyến (Cyberbullying)."},
+{q:"Em nhận được Email từ cửa hàng yêu thích nói em đã giành được 1000 đô la và cần nhập thông tin vào biểu mẫu để nhận tiền. Điều gì khiến em quan tâm về Email này?",o:["Cửa hàng có thể đã nhầm lẫn vì em không nhớ đã tham gia cuộc thi.","Tiền ở dạng thẻ quà tặng chỉ dùng được tại một địa điểm.","Cửa hàng có thể muốn em tham gia một chiến dịch quảng cáo.","Email có thể từ một kẻ lừa đảo đang cố thu thập thông tin cá nhân của em."],a:3,e:"Đừng nhập thông tin cá nhân khi nhận được email lạ hứa tặng tiền."},
+{sc:"Em đang lướt Internet thì có cửa sổ \"Get your Free Game\" bật lên, yêu cầu nhập email, tạo mật khẩu, đồng ý Điều khoản và Điều kiện, kèm liên kết \"Get More Free Games!!!\" và nút Create Account.",q:"Em có nên nhập địa chỉ Email và mật khẩu thông thường của mình không?",o:["Có","Không"],a:1,e:"Không nhập mật khẩu thông thường vào trang lạ."},
+{q:"Em có nên đồng ý với các Điều khoản và Điều kiện của cửa sổ này không?",o:["Có","Không"],a:1,e:"Cửa sổ bật lên không rõ nguồn gốc thì không nên đồng ý."},
+{q:"Em có nên nhấp vào \"Get More Free Games!!!\" để nhận thêm game miễn phí không?",o:["Có","Không"],a:1,e:"Liên kết lạ trong cửa sổ bật lên có thể dẫn đến trang lừa đảo."},
+{q:"Cách nào giúp em cân bằng khi sử dụng phương tiện truyền thông?",o:["Xem cả ngày không nghỉ","Dùng với thời gian vừa phải, còn dành thời gian cho bạn bè và gia đình","Chỉ xem những gì em thích nhất, không cần chọn lọc","Bỏ hết sinh hoạt hằng ngày để xem"],a:1,e:"Dùng vừa phải và cân bằng với sinh hoạt hằng ngày."},
+{q:"Em nên nhờ AI giúp viết câu nào dưới đây?",o:["Bạn thật dở tệ!","Mình sẽ bịa chuyện về bạn nhé!","Mình rất thích ý tưởng của bạn, có thể chia sẻ thêm được không?","Haha, nhìn bạn buồn cười quá đi!"],a:2,e:"AI nên giúp em góp ý tích cực và lịch sự."},
+{q:"Em nhờ AI viết một tin nhắn rồi gửi cho bạn, tin nhắn làm bạn buồn. Ai phải chịu trách nhiệm?",o:["Chỉ có AI","Không ai cả","Em, vì em là người gửi","Bạn nhận tin nhắn"],a:2,e:"Người dùng chịu trách nhiệm với nội dung mình gửi, kể cả khi có AI hỗ trợ."}
+]},
+{id:"m2",icon:"🔐",title:"Bài 10: Mật khẩu và dữ liệu cá nhân",c:"#7c5cff",
+html:`<h3>1. Mật khẩu an toàn</h3>
+<div class="def"><b>Mật khẩu</b> là chuỗi kí tự bí mật do người dùng tự đặt.</div>
+<div class="def"><b>Mật khẩu an toàn</b> cần:<ul class="ex yes"><li>Dài ít nhất 8 kí tự;</li><li>Có chữ số (0, 1, 2,…);</li><li>Có chữ thường (a, b, c,…);</li><li>Có chữ in hoa (A, B, C,…);</li><li>Có kí tự đặc biệt (!, @, #,…).</li></ul>Ví dụ: <b>IC#gs6l3v3l!</b></div>
+<h3>2. Dữ liệu cá nhân và tầm quan trọng</h3>
+<div class="def"><b>Dữ liệu cá nhân</b> là thông tin của em như: họ tên, ngày sinh, địa chỉ nhà, địa điểm yêu thích hay đến, vị trí GPS, trường em, số điện thoại,…</div>
+<div class="def"><b>GPS (Global Positioning System)</b> là mạng lưới vệ tinh và thiết bị thu tín hiệu dùng để xác định vị trí của một đối tượng trên bề mặt Trái Đất.</div>
+<div class="def" style="border-color:#ff5a4e">Nếu dữ liệu cá nhân bị lộ, kẻ xấu có thể <b>tống tiền, lừa đảo, chiếm đoạt tài sản, xâm phạm danh dự</b>,… gây hậu quả cả về vật chất và tinh thần.</div>
+<h3>3. Ứng xử trực tuyến phù hợp</h3>
+<ul class="ex yes"><li>Chọn lọc bạn bè trực tuyến phù hợp để chia sẻ và học hỏi.</li></ul>
+<ul class="ex no"><li><b>KHÔNG</b> cung cấp hình ảnh, mật khẩu, tài khoản, địa chỉ nhà,… khi ai đó yêu cầu.</li></ul>
+<h3>4. Dữ liệu cá nhân và AI</h3>
+<div class="def"><b>Mật khẩu và dữ liệu cá nhân không được nhập vào AI hoặc website lạ.</b> Em không nhờ AI kiểm tra mật khẩu thật. Khi cần hỏi AI, em có thể dùng dữ liệu giả lập hoặc mô tả chung.</div>
+<ul class="ex no"><li>"AI ơi, mật khẩu email của em là Rian1234!, em quên mất rồi, giúp em kiểm tra nhé."</li></ul>
+<ul class="ex yes"><li>"AI ơi, giúp em cách tạo mật khẩu mạnh và những lưu ý để bảo vệ tài khoản nhé."</li></ul>`,
+qs:[
+{q:"Mật khẩu \"W3*ud28x\" mạnh hay yếu?",o:["Mạnh","Yếu"],a:0,e:"Có 8 kí tự, gồm chữ, số và kí tự đặc biệt."},
+{q:"Mật khẩu \"1234567890\" mạnh hay yếu?",o:["Mạnh","Yếu"],a:1,e:"Chỉ toàn chữ số nên rất dễ đoán."},
+{q:"Mật khẩu \"ILoveC@ndy2\" mạnh hay yếu?",o:["Mạnh","Yếu"],a:0,e:"Dài, có chữ hoa, chữ thường, số và kí tự đặc biệt."},
+{q:"Thông tin nào an toàn để chia sẻ trực tuyến?",o:["Màu sắc yêu thích của bạn","Địa điểm yêu thích của bạn","Tên trường của bạn","Công viên ưa thích của bạn"],a:0,e:"Địa điểm, tên trường là dữ liệu cá nhân; màu sắc yêu thích thì an toàn."},
+{q:"Ai đó em gặp trực tuyến hỏi tên và địa chỉ để gửi thiệp mời sinh nhật. Em nên làm gì?",o:["Từ chối cung cấp tên hoặc địa chỉ của em","Gửi một bức ảnh bữa tối ngon miệng","Gửi danh sách những cuốn sách yêu thích","Gửi ảnh dự án nghệ thuật tuyệt vời của em"],a:0,e:"Không cung cấp thông tin cá nhân cho người lạ trực tuyến."},
+{q:"Nội dung nào KHÔNG an toàn để chia sẻ trực tuyến?",o:["Ảnh bữa tối ngon miệng","Vị trí GPS của công viên bên cạnh nhà bạn","Danh sách sách yêu thích","Ảnh dự án nghệ thuật"],a:1,e:"Vị trí GPS gần nhà có thể làm lộ nơi em sống."},
+{q:"Thông tin cá nhân nào em KHÔNG nên chia sẻ trực tuyến?",o:["Lớp","Tuổi","Tên","Địa chỉ"],a:3,e:"Địa chỉ nhà không bao giờ chia sẻ trực tuyến."},
+{q:"Học sinh mới cần tạo mật khẩu cho trang Web quản lí bài tập về nhà và hỏi em mẹo. Em nên nói gì?",o:["Chia sẻ mật khẩu với bạn phòng khi quên","Dùng tên thú cưng làm mật khẩu","Sử dụng số và kí hiệu trong mật khẩu","Tạo mật khẩu ngắn cho dễ nhớ"],a:2,e:"Mật khẩu mạnh cần có số và kí hiệu."},
+{q:"Một người trong phòng chat game trực tuyến hỏi địa chỉ nhà em. Em nên kết luận gì?",o:["Họ muốn gửi cho em một cái gì đó","Họ không phải là một người bạn trực tuyến thích hợp","Họ muốn đến thăm em","Họ tò mò về nơi em sống"],a:1,e:"Người đòi địa chỉ nhà không phải là bạn trực tuyến phù hợp."}
+]},
+{id:"m3",icon:"🛡️",title:"Bài 11: Bảo mật máy tính, thiết bị và tài khoản",c:"#14a98c",
+html:`<h3>1. Bảo mật máy tính</h3>
+<div class="def"><b>Bảo mật</b> là cách để em tránh phần mềm độc hại, phòng ngừa các hành vi tấn công trực tiếp vào máy tính và tránh đánh mất thông tin cá nhân.</div>
+<div class="chips"><span class="chip">🔒 Đặt mật khẩu</span><span class="chip">🦠 Dùng phần mềm chống Virus</span></div>
+<h3>2. Cách bảo mật mật khẩu</h3>
+<ul class="ex yes"><li>Tránh dùng mật khẩu chung cho các tài khoản khác nhau.</li><li>Không chia sẻ mật khẩu cho người khác.</li><li>Ghi chép, lưu trữ và quản lý thật tốt các mật khẩu.</li><li>Hạn chế tối đa dùng thông tin cá nhân làm mật khẩu.</li></ul>
+<h3>3. Sử dụng thiết bị an toàn</h3>
+<ul class="ex yes"><li>Đặt máy tính cố định trên bàn, không để trên đệm (làm nóng máy); tránh nơi bụi bẩn, ẩm ướt.</li><li>Không để vật nặng lên thiết bị di động (có thể nứt, vỡ màn hình).</li><li>Không để nước uống hoặc thức ăn gần máy tính và thiết bị di động.</li><li>Không cắm sạc khi đang sử dụng thiết bị di động để tránh cháy nổ.</li><li>Tắt máy trước khi vận chuyển.</li><li>Dùng túi hoặc balo chống nước, chống sốc khi di chuyển.</li><li>Vệ sinh sạch sẽ thường xuyên giúp máy hoạt động tốt hơn.</li></ul>
+<h3>4. Bảo vệ tài khoản AI</h3>
+<div class="def">Em cần bảo vệ tài khoản AI như bảo vệ tài khoản học tập hoặc email. <b>Không</b> chia sẻ mật khẩu cho người khác.</div>
+<p><b>Không chia sẻ với AI:</b> mật khẩu, mã xác thực, địa chỉ nhà, số điện thoại, họ tên đầy đủ, ảnh riêng tư, thông tin gia đình, nội dung riêng tư.</p>
+<div class="def" style="border-color:#ff5a4e"><b>Khi nhận yêu cầu mở liên kết, tải tệp hoặc cài ứng dụng:</b><ul class="ex"><li><b>1. DỪNG LẠI</b>, không bấm vội.</li><li><b>2. KIỂM TRA</b> nội dung, nguồn, địa chỉ trang Web hoặc tệp.</li><li><b>3. HỎI NGƯỜI LỚN</b> (giáo viên hoặc người lớn tin cậy) nếu vẫn chưa chắc chắn.</li></ul></div>`,
+qs:[
+{q:"Vì sao em nên che bàn phím khi không sử dụng?",o:["Để bảo vệ bàn phím khỏi bụi.","Để bảo vệ bàn phím khỏi nhiệt độ lạnh.","Để bảo vệ bàn phím khỏi ánh sáng mặt trời.","Để bảo vệ bàn phím khỏi nhiệt độ ấm áp."],a:0,e:"Che bàn phím giúp tránh bụi bẩn."},
+{q:"Máy tính xách tay có thể được giữ trong xe hơi một cách an toàn. Đúng hay Sai?",o:["Đúng","Sai"],a:1,e:"Trong xe hơi nhiệt độ có thể quá cao hoặc quá thấp làm hỏng máy."},
+{q:"Máy tính xách tay được vận chuyển an toàn trong túi đựng máy tính xách tay. Đúng hay Sai?",o:["Đúng","Sai"],a:0,e:"Túi chuyên dụng giúp bảo vệ máy khi di chuyển."},
+{q:"Máy tính xách tay có thể bị hỏng nếu tiếp xúc với nhiệt độ quá cao/thấp. Đúng hay Sai?",o:["Đúng","Sai"],a:0,e:"Nhiệt độ quá cao hoặc quá thấp đều có thể làm hỏng máy."},
+{q:"Không chia sẻ mật khẩu với người khác. Đây có phải thực hành bảo mật tốt không?",o:["Có","Không"],a:0,e:"Mật khẩu là bí mật của riêng em."},
+{q:"Lưu trữ mật khẩu trên máy tính. Đây có phải thực hành bảo mật tốt không?",o:["Có","Không"],a:1,e:"Mật khẩu lưu trên máy tính có thể bị lộ nếu máy bị tấn công."},
+{q:"Sử dụng một mật khẩu khác nhau cho mỗi tài khoản. Đây có phải thực hành bảo mật tốt không?",o:["Có","Không"],a:0,e:"Nếu một mật khẩu bị lộ, các tài khoản khác vẫn an toàn."},
+{q:"Nói cho ai đó biết mật khẩu để họ cũng có thể sử dụng. Đây có phải thực hành bảo mật tốt không?",o:["Có","Không"],a:1,e:"Không được chia sẻ mật khẩu cho người khác."},
+{q:"Có tin nhắn yêu cầu em bấm vào một liên kết lạ để cài ứng dụng. Việc đầu tiên em nên làm là gì?",o:["Bấm ngay cho nhanh","DỪNG LẠI, không bấm vội","Chuyển tiếp cho bạn bè","Cài ứng dụng rồi xem"],a:1,e:"Bước đầu tiên: Dừng lại, sau đó kiểm tra và hỏi người lớn."}
+]},
+{id:"m4",icon:"🧘",title:"Bài 12: Máy tính và sức khỏe",c:"#3b82f6",
+html:`<h3>1. Máy tính và sức khỏe</h3>
+<div class="def"><b>Thời gian sử dụng thiết bị (Screen time)</b> là khoảng thời gian em sử dụng các thiết bị điện tử như tivi, điện thoại, máy tính hoặc máy chơi game.</div>
+<ul class="ex"><li>Xem Tivi cùng gia đình.</li><li>Chơi game trên máy chơi game.</li><li>Gửi tin nhắn từ điện thoại.</li><li>Tìm kiếm thông tin trên máy tính.</li></ul>
+<div class="def" style="border-color:#ff5a4e">Dùng máy tính thường xuyên, lâu dài có thể gây ảnh hưởng về thể chất: <b>chấn thương chân, tay, cột sống, nghiện Internet</b>,…</div>
+<p><b>Lưu ý:</b> sử dụng máy tính đúng cách và đúng thời gian; áp dụng phương pháp <b>“20 – 20 – 20”</b>.</p>
+<h3>2. Công thái học</h3>
+<div class="def">Ngồi sai tư thế lâu dài dẫn đến <b>Hội chứng chấn thương căng thẳng do lặp đi lặp lại (RSI – Repetitive Strain Injury)</b>, ảnh hưởng đến bàn tay, cổ tay, cánh tay, khuỷu tay, vai và cổ,…</div>
+<div class="def"><b>Công thái học (Ergonomics)</b> là khoa học thiết kế nhằm tối đa hóa sự an toàn khi làm việc, giúp duy trì tư thế đúng, giảm áp lực lên cơ thể và ngăn ngừa các vấn đề sức khỏe.</div>
+<ul class="ex yes"><li>Ngồi đúng tư thế khi làm việc với máy tính.</li><li>Sử dụng bàn phím công thái học.</li><li>Sử dụng chuột công thái học.</li><li>Áp dụng phương pháp “20 – 20 – 20”.</li></ul>
+<h3>3. Dùng AI hợp lí để bảo vệ sức khỏe</h3>
+<ul class="ex yes"><li>AI chỉ hỗ trợ học tập.</li><li>AI không thay thế việc tự suy nghĩ.</li><li>AI không thay thế việc tự viết, vẽ, luyện tập và vận động.</li><li>Cân bằng thời gian dùng thiết bị, dùng AI và nghỉ ngơi.</li></ul>
+<div class="chips"><span class="chip">1. Suy nghĩ trước khi hỏi AI</span><span class="chip">2. Hỏi AI để nhận gợi ý</span><span class="chip">3. Tự làm, tự kiểm tra</span><span class="chip">4. Nghỉ ngơi đúng lúc</span></div>`,
+qs:[
+{q:"Thuật ngữ cho thời gian em xem tivi với gia đình, chơi game, nhắn tin bằng điện thoại, tìm hiểu trên máy tính là gì?",o:["Thời gian sử dụng thiết bị (Screen time)","Thời gian tập trung (Focus time)","Tương tác trực tuyến (Online interaction)","Cân bằng truyền thông (Media balance)"],a:0,e:"Đó là Screen time."},
+{q:"Lưng mẹ em đau khi ngồi làm việc với máy tính. Em nên khuyên mẹ điều gì?",o:["Nghiêng về phía màn hình","Ngồi thẳng lưng và chân phẳng trên sàn nhà","Bắt chéo chân và ngả người ra sau","Nâng màn hình lên trên tầm mắt để phải ngước nhìn"],a:1,e:"Ngồi thẳng lưng, chân đặt phẳng trên sàn là tư thế đúng."},
+{q:"Giữ chân trên sàn có phải tư thế đúng không?",o:["Có","Không"],a:0,e:"Chân phẳng trên sàn giúp ngồi vững, giảm áp lực."},
+{q:"Cúi người về phía trước để xem màn hình có phải tư thế đúng không?",o:["Có","Không"],a:1,e:"Cúi người dễ gây đau cổ, vai và cột sống."},
+{q:"Bắt chéo chân dưới bàn làm việc có phải tư thế đúng không?",o:["Có","Không"],a:1,e:"Bắt chéo chân làm cơ thể mất cân bằng."},
+{q:"Thư giãn vai của em có phải tư thế đúng không?",o:["Có","Không"],a:0,e:"Vai thư giãn giúp giảm căng thẳng cho cổ và vai."},
+{q:"Khi học với AI, thứ tự đúng là gì?",o:["Hỏi AI → Chép đáp án → Nghỉ","Suy nghĩ → Hỏi AI lấy gợi ý → Tự làm, tự kiểm tra → Nghỉ ngơi","Nghỉ ngơi → Hỏi AI → Chép luôn","Hỏi AI mọi thứ, không cần suy nghĩ"],a:1,e:"Em tự suy nghĩ trước, rồi hỏi AI để nhận gợi ý, sau đó tự làm và nghỉ ngơi đúng lúc."}
+]}
+];
+
+var PR={"m1": [{"t": "s", "q": "Em hãy cho biết, bắt nạt trực tuyến (Cyberbullying) là gì?", "o": ["Cung cấp thông tin cá nhân của em cho một người lạ trực tuyến.", "Sử dụng công nghệ để quấy rối, đe dọa hoặc khiến người khác xấu hổ.", "Gửi tin nhắn cho những người bạn vừa gặp."], "a": 1, "ex": "Bắt nạt trực tuyến là dùng công nghệ để quấy rối, đe dọa hoặc làm người khác xấu hổ."}, {"t": "s", "q": "Em hãy cho biết, việc ai đó sử dụng công nghệ để gây ác ý với người khác được gọi là gì?", "o": ["Bắt nạt trên mạng (Cyberbullying)", "Trêu đùa (Trolling)", "Là một người ngoài cuộc", "Là một người bênh vực"], "a": 0, "ex": "Dùng công nghệ để gây ác ý với người khác được gọi là bắt nạt trên mạng (Cyberbullying)."}, {"t": "s", "q": "Một người lạ đã đăng bình luận tiêu cực trên mạng xã hội về bạn An. Bạn ấy đã xóa bình luận nhưng người đó lại tiếp tục viết những bình luận ác ý hơn. Em hãy cho biết hành động của người lạ đó được gọi là gì?", "o": ["Bắt nạt trực tuyến (Cyberbully)", "Một người mạo danh - lừa đảo (Catfish)", "Một Hacker (Hacker)", "Một kẻ lừa đảo (Scammer)"], "a": 0, "ex": "Liên tục viết bình luận ác ý để làm tổn thương bạn An là bắt nạt trực tuyến."}, {"t": "s", "q": "Trong các tùy chọn sau, tùy chọn nào là ví dụ về bắt nạt trực tuyến?", "o": ["Tạo niềm vui cho một người bạn cùng lớp vào giờ ra chơi.", "Bị bỏ rơi khỏi cuộc trò chuyện vào bữa trưa.", "Đăng tin nhắn ác ý về ai đó trên phương tiện truyền thông xã hội.", "Thích một bài đăng trên phương tiện truyền thông xã hội của một người bạn trực tuyến mà em không biết."], "a": 2, "ex": "Đăng tin nhắn ác ý về ai đó trên mạng xã hội là ví dụ của bắt nạt trực tuyến."}, {"t": "s", "q": "Em nhận được một Email từ cửa hàng yêu thích của mình nói rằng em đã giành được 1000 Đô la. Em có thể nhập thông tin của mình vào biểu mẫu trực tuyến để nhận tiền. Điều gì sẽ khiến em quan tâm về Email này?", "o": ["Cửa hàng có thể đã nhầm lẫn vì em không nhớ đã tham gia cuộc thi.", "Cửa hàng có thể muốn em tham gia vào một chiến dịch quảng cáo.", "Email có thể là từ một kẻ lừa đảo đang cố gắng thu thập thông tin cá nhân của em.", "Tiền ở dạng thẻ quà tặng chỉ có thể được sử dụng tại một địa điểm."], "a": 2, "ex": "Email báo trúng thưởng rồi bắt nhập thông tin cá nhân thường là của kẻ lừa đảo."}, {"t": "s", "q": "Em hãy cho biết, cân bằng phương tiện (Media Balance) là gì?", "o": ["Dành tất cả thời gian rảnh trên điện thoại thông minh của em.", "Bản trình chiếu sử dụng kết hợp hình ảnh, văn bản và âm thanh.", "Sử dụng phương tiện để cảm thấy khỏe mạnh và cân bằng với các hoạt động sống khác."], "a": 2, "ex": "Cân bằng phương tiện là dùng phương tiện để khỏe mạnh và cân bằng với các hoạt động sống khác."}], "m2": [{"t": "s", "q": "Em hãy cho biết, mật khẩu an toàn là gì?", "o": ["Mật khẩu khó đoán bởi con người hoặc máy tính.", "Mật khẩu mà một người bạn đã cung cấp cho em.", "Mật khẩu bao gồm tất cả các số và chữ cái."], "a": 0, "ex": "Mật khẩu an toàn là mật khẩu khó đoán, cả với con người lẫn máy tính."}, {"t": "tf", "q": "Em hãy chọn Mạnh nếu mật khẩu mạnh hoặc chọn Yếu nếu mật khẩu yếu.", "l": ["Mạnh", "Yếu"], "items": [["W3*ud28x", 0], ["1234567890", 1], ["ILoveC@ndy2", 0]], "ex": "Mật khẩu có chữ, số và kí hiệu đặc biệt là mạnh. Mật khẩu chỉ toàn số thì rất yếu."}, {"t": "s", "q": "Những bạn học sinh mới cần tạo một trang Web với mật khẩu là banana mà trường học của em sử dụng để quản lí bài tập về nhà. Những bạn học sinh này yêu cầu em cung cấp các mẹo đặt mật khẩu mạnh. Em nên nói gì với các bạn ấy?", "o": ["Tạo mật khẩu ngắn để dễ nhớ.", "Sử dụng tên thú cưng của họ làm mật khẩu.", "Sử dụng số và kí hiệu trong mật khẩu.", "Chia sẻ mật khẩu với bạn trong trường hợp họ quên nó."], "a": 2, "ex": "Dùng số và kí hiệu giúp mật khẩu khó đoán hơn. Mật khẩu ngắn hoặc tên thú cưng thì dễ đoán."}, {"t": "s", "q": "Em hãy cho biết, thông tin cá nhân nào em KHÔNG nên chia sẻ trực tuyến?", "o": ["Địa chỉ", "Tên", "Tuổi", "Lớp"], "a": 0, "ex": "Địa chỉ nhà là thông tin cá nhân, không nên chia sẻ trực tuyến."}, {"t": "m", "q": "Em hãy chọn những thông tin nào KHÔNG nên được chia sẻ trực tuyến? (Chọn 3)", "o": ["Tuổi (Age)", "Địa chỉ nhà (Home Address)", "Bài hát em yêu thích (Favourite Song)", "Ngày sinh (Birthdate)"], "a": [0, 1, 3], "ex": "Tuổi, địa chỉ nhà và ngày sinh là thông tin cá nhân. Bài hát em yêu thích thì an toàn để chia sẻ.", "hint": "Nghĩ xem thông tin nào giúp người lạ biết em là ai hoặc tìm ra em."}, {"t": "s", "q": "Em hãy cho biết, thông tin nào là an toàn để chia sẻ trực tuyến?", "o": ["Màu sắc yêu thích của em.", "Tên trường của em.", "Địa điểm yêu thích của em.", "Công viên yêu thích của em."], "a": 0, "ex": "Màu sắc yêu thích không giúp ai tìm ra em, nên an toàn để chia sẻ."}, {"t": "s", "q": "Em hãy chọn nội dung nào KHÔNG an toàn để chia sẻ trực tuyến?", "o": ["Vị trí GPS của công viên bên cạnh ngôi nhà của em.", "Danh sách những cuốn sách yêu thích của em.", "Một bức ảnh về bữa tối ngon miệng của em.", "Một bức ảnh về dự án nghệ thuật hoàn toàn tuyệt vời của em."], "a": 0, "ex": "Vị trí GPS có thể cho người khác biết em ở đâu, nên không an toàn để chia sẻ."}, {"t": "s", "q": "Em gửi ảnh của em và gia đình cho một người bạn cùng lớp. Bạn ấy đăng ảnh đó lên mạng xã hội. Em có thể làm gì để xóa ảnh vĩnh viễn khỏi Internet?", "o": ["Bảo bạn cùng lớp của em gỡ ảnh xuống nếu không em sẽ không còn là bạn của bạn ấy nữa.", "Đột nhập vào máy tính của bạn cùng lớp và cố gắng xóa các bức ảnh.", "Gửi yêu cầu hỗ trợ đến dịch vụ khách hàng của ứng dụng truyền thông xã hội.", "Em không thể xóa ảnh mãi mãi, vì Internet là công khai và vĩnh viễn."], "a": 3, "ex": "Ảnh đã đăng lên Internet rất khó xóa hết, vì Internet là công khai và vĩnh viễn."}, {"t": "s", "q": "Em hãy cho biết, nhóm nào sau đây thích hợp để trở thành bạn bè trực tuyến?", "o": ["Những người em gặp khi chơi trò chơi trực tuyến.", "Những người thực hiện giao hàng đến nhà em.", "Những người em biết trong cuộc sống thực."], "a": 2, "ex": "Bạn bè trực tuyến phù hợp là những người em biết trong cuộc sống thực."}, {"t": "s", "q": "Em hãy chọn ví dụ về một người bạn trực tuyến thích hợp?", "o": ["Ai đó gửi tin nhắn trong ứng dụng yêu cầu em chia sẻ thông tin cá nhân của mình.", "Một người nổi tiếng trên Internet, như Vlogger hoặc danh nhân.", "Một người bạn học cùng lớp và cùng chơi trò chơi trực tuyến vào cuối tuần."], "a": 2, "ex": "Bạn học cùng lớp mà em biết ngoài đời là một người bạn trực tuyến phù hợp."}, {"t": "s", "q": "Em hãy cho biết, tùy chọn nào sau đây là phù hợp để trở thành một người bạn trực tuyến?", "o": ["Ai đó gửi Email cho em và nói rằng em đã giành được giải thưởng, yêu cầu em gửi lại thông tin cá nhân.", "Một người lạ gửi tin nhắn trực tiếp trên mạng xã hội yêu cầu số điện thoại của em.", "Một người mà em đi học với người đó và chơi trò chơi trực tuyến vào cuối tuần."], "a": 2, "ex": "Người em đi học cùng và biết ngoài đời mới phù hợp để làm bạn trực tuyến."}, {"t": "s", "q": "Em hãy cho biết, em có thể nói chuyện với người lạ trực tuyến khi nào?", "o": ["Ban ngày", "Bất cứ lúc nào", "Không bao giờ", "Cuối tuần"], "a": 2, "ex": "Em không nên nói chuyện với người lạ trực tuyến vào bất cứ lúc nào."}, {"t": "s", "q": "Em gặp một người trong phòng trò chuyện chơi Game trực tuyến và người này yêu cầu em cung cấp địa chỉ nhà. Em nên kết luận điều gì từ yêu cầu của họ?", "o": ["Họ muốn đến thăm em.", "Họ muốn gửi cho em một cái gì đó.", "Họ không phải là một người bạn trực tuyến thích hợp.", "Họ tò mò về nơi em sống."], "a": 2, "ex": "Người lạ hỏi địa chỉ nhà không phải là bạn trực tuyến phù hợp. Em không nên cung cấp."}, {"t": "s", "q": "Một người lạ mà em gặp trực tuyến đã yêu cầu em cung cấp tên và địa chỉ để họ gửi cho em lời mời dự tiệc. Theo em, em nên làm gì?", "o": ["Cung cấp tên và địa chỉ của em.", "Từ chối cung cấp tên hoặc địa chỉ của em.", "Đề nghị gặp họ tại bữa tiệc.", "Cung cấp tên của em nhưng không cho biết địa chỉ của em."], "a": 1, "ex": "Em nên từ chối cung cấp tên hoặc địa chỉ cho người lạ."}, {"t": "s", "q": "Em nên làm gì nếu em bị người lạ có hành vi trực tuyến tục tĩu không phù hợp?", "o": ["Nói với cha mẹ hoặc giáo viên của em.", "Nói với người lạ rằng em không thích hành vi của họ.", "Yêu cầu người lạ dừng hành vi.", "Trò chuyện với người lạ để giữ họ trực tuyến."], "a": 0, "ex": "Khi gặp hành vi không phù hợp trên mạng, em hãy nói ngay với cha mẹ hoặc giáo viên."}, {"t": "s", "q": "Em nhận được Email từ một người gửi không xác định nói rằng em đã giành được giải thưởng và yêu cầu em trả lời kèm theo tên, địa chỉ và số điện thoại của em. Điều an toàn nhất để làm tiếp theo là gì?", "o": ["Nói với một người lớn rằng em đã nhận được một Email giống như một trò lừa đảo.", "Trả lời người gửi với thông tin được yêu cầu.", "Trả lời người gửi bằng một tin nhắn yêu cầu thêm thông tin."], "a": 0, "ex": "Email lạ báo trúng thưởng và xin thông tin có thể là lừa đảo. Em hãy báo cho người lớn."}, {"t": "tf", "q": "Em đang truy cập Internet và cửa sổ hiển thị bên dưới bật lên. Em hãy chọn Có nếu là điều em nên làm hoặc chọn Không nếu không phải.", "l": ["Có", "Không"], "items": [["Nhập địa chỉ Email và mật khẩu thông thường của em.", 1], ["Đồng ý với các Điều khoản và Điều kiện.", 1], ["Nhấp vào Get More Free Games!!! để nhận thêm Game miễn phí.", 1]], "img": "data:image/jpeg;base64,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", "ex": "Cửa sổ lạ xin email, mật khẩu, đồng ý điều khoản hay mời bấm liên kết đều không an toàn, em không nên làm theo."}], "m3": [{"t": "tf", "q": "Em hãy chọn Có nếu đáp án là phù hợp giúp bảo mật kĩ thuật số và Không nếu không phải.", "l": ["Có", "Không"], "items": [["Không chia sẻ mật khẩu với người khác.", 0], ["Lưu trữ mật khẩu trên máy tính.", 1], ["Sử dụng một mật khẩu khác nhau cho mỗi tài khoản.", 0], ["Nói cho ai đó biết mật khẩu của em để họ cũng có thể sử dụng chúng.", 1]], "ex": "Không chia sẻ mật khẩu, dùng mật khẩu khác nhau cho mỗi tài khoản và không lưu mật khẩu trên máy tính."}, {"t": "m", "q": "Em hãy chọn những yếu tố nào sau đây làm cho thiết bị có thể bị hỏng? (Chọn 3)", "o": ["Ngón tay (Fingers)", "Cọ vệ sinh", "Mưa (Rain)", "Thực phẩm (Food)"], "a": [0, 2, 3], "ex": "Ngón tay (dầu, bụi bẩn), mưa và thực phẩm đều có thể làm hỏng thiết bị.", "hint": "Nghĩ đến những thứ làm bẩn hoặc làm ướt thiết bị."}, {"t": "s", "q": "Em hãy chọn vị trí nào sau đây là nơi tốt nhất để sạc Pin điện thoại thông minh?", "o": ["Trên bề mặt phẳng, nơi không có thức ăn, chất lỏng hoặc nhiệt độ quá cao.", "Trên sàn nhà bằng cách sử dụng bộ sạc của người lạ.", "Dưới chăn của một chiếc giường."], "a": 0, "ex": "Nên sạc trên bề mặt phẳng, khô ráo, không có thức ăn, chất lỏng hoặc nhiệt độ quá cao."}, {"t": "s", "q": "Em hãy chọn cách nào sau đây là an toàn nhất để sạc thiết bị di động?", "o": ["Đặt thiết bị trên sàn và cắm cáp sạc của một thiết bị khác.", "Đặt ở nơi an toàn gần ổ cắm và cắm cáp sạc đi kèm với thiết bị.", "Đặt thiết bị di động bên ngoài trong ngày và sạc nó dưới ánh nắng trực tiếp."], "a": 1, "ex": "Dùng cáp sạc đi kèm thiết bị và đặt ở nơi an toàn gần ổ cắm."}, {"t": "m", "q": "Em hãy cho biết, điều nào sau đây có thể làm hỏng máy tính xách tay? (Chọn 2)", "o": ["Di chuyển máy tính xách tay bằng cách xách màn hình.", "Để máy tính xách tay trong xe quá nóng hoặc quá lạnh.", "Sử dụng túi đựng máy tính xách tay có đệm với dây đeo để giữ cố định máy tính xách tay."], "a": [0, 1], "ex": "Xách máy bằng màn hình và để máy trong xe quá nóng hoặc quá lạnh đều có thể làm hỏng máy.", "hint": "Nghĩ đến cách cầm máy và nhiệt độ nơi để máy."}, {"t": "tf", "q": "Em hãy chọn Đúng nếu là phát biểu đúng trong việc vận chuyển máy tính xách tay hoặc chọn Sai nếu không phải.", "l": ["Đúng", "Sai"], "items": [["Máy tính xách tay có thể được giữ trong xe một cách an toàn.", 1], ["Máy tính xách tay được vận chuyển an toàn trong túi đựng máy tính xách tay.", 0], ["Máy tính xách tay có thể bị hỏng nếu tiếp xúc với nhiệt độ khắc nghiệt.", 0]], "ex": "Không nên để máy trong xe. Nên mang máy trong túi chuyên dụng và tránh nhiệt độ khắc nghiệt."}, {"t": "s", "q": "Em có một máy tính, một màn hình và một bàn phím trong phòng của em. Vì sao em nên che bàn phím khi em không sử dụng?", "o": ["Để bảo vệ bàn phím khỏi nhiệt độ lạnh.", "Để bảo vệ bàn phím khỏi bụi.", "Để bảo vệ bàn phím khỏi ánh sáng mặt trời.", "Để bảo vệ bàn phím khỏi nhiệt độ ấm áp."], "a": 1, "ex": "Che bàn phím khi không dùng giúp bảo vệ bàn phím khỏi bụi."}], "m4": [{"t": "s", "q": "Thuật ngữ thời gian em dành để làm những việc như: xem một chương trình truyền hình với gia đình của em; chơi trò chơi điện tử trên bảng điều khiển; gửi tin nhắn văn bản từ điện thoại thông minh; nghiên cứu một cái gì đó trên máy tính.", "o": ["Tương tác trực tuyến (Online Interaction).", "Thời gian tập trung (Focus Time).", "Thời gian sử dụng thiết bị (Screen Time).", "Cân bằng truyền thông (Media Balance)."], "a": 2, "ex": "Thời gian em dùng các thiết bị như tivi, máy chơi game, điện thoại, máy tính gọi là Screen Time."}, {"t": "mt", "q": "Em hãy ghép nối mỗi thuật ngữ với định nghĩa tương ứng.", "pairs": [["Vị trí và cách chúng ta giữ đầu, cổ, lưng và cột sống khi đứng, ngồi hoặc nằm.", "Tư thế (Posture)"], ["Một chuỗi ký tự được sử dụng để xác minh danh tính của người dùng trong quá trình xác thực.", "Mật khẩu (Password)"], ["Thông tin có thể được sử dụng để xác định một người, chẳng hạn như địa chỉ đường phố và số điện thoại.", "Dữ liệu cá nhân (Personal Data)"], ["Các hoạt động được thực hiện trước màn hình, như TV hoặc máy tính.", "Screen Time"]], "ex": "Tư thế là cách giữ đầu, cổ, lưng và cột sống. Mật khẩu để xác minh người dùng. Dữ liệu cá nhân dùng để nhận ra một người. Screen Time là thời gian trước màn hình."}, {"t": "tf", "q": "Em hãy chọn Có nếu là đáp án đúng về tư thế tốt khi làm việc với máy tính và Không nếu không phải.", "l": ["Có", "Không"], "items": [["Giữ chân trên sàn.", 0], ["Cúi người về phía trước để xem màn hình.", 1], ["Bắt chéo chân dưới bàn làm việc.", 1], ["Thư giãn vai của bạn.", 0]], "ex": "Giữ chân trên sàn và thư giãn vai là tư thế tốt. Cúi người về phía trước hoặc bắt chéo chân thì không tốt."}, {"t": "s", "q": "Lưng mẹ em đau khi ngồi vào bàn làm việc để sử dụng máy tính. Mẹ yêu cầu em cho lời khuyên về cách có tư thế tốt. Em nên nói gì với mẹ?", "o": ["Nâng màn hình máy tính lên trên tầm mắt để phải ngước nhìn lên nó.", "Ngồi thẳng lưng và chân phẳng trên sàn nhà.", "Nghiêng về phía màn hình máy tính.", "Bắt chéo chân và ngả người ra sau."], "a": 1, "ex": "Ngồi thẳng lưng và đặt chân phẳng trên sàn giúp giảm đau lưng."}]};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var r=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[r];a[r]=x}return a}
+function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function pracSec(it,idx,ctl){
+  var e=mk("section","psec"),multi=it.t==="m";
+  e.innerHTML='<div class="psh"><span class="psic">'+(multi?"🎯":"✏️")+'</span><div><b>Luyện tập '+(idx+1)+(multi?" · Chọn nhiều đáp án":"")+'</b><small>'+(multi?"Chọn tất cả đáp án đúng":"Trả lời đúng hết để lấy chìa khóa")+'</small></div><span class="pst"></span></div><div class="psb"></div>';
+  var b=e.querySelector(".psb");
+  e.querySelector(".psh").onclick=function(){if(e.classList.contains("done"))e.classList.toggle("open")};
+  b.appendChild(mk("p","pqt",esc(it.q)));
+  if(it.img){var im=mk("img","pimg");im.src=it.img;im.alt="Cửa sổ bật lên: Get your Free Game";b.appendChild(im)}
+  var OKM="<span style='color:#1f9d55'>🔑 Chính xác! Bấm Tiếp theo để nhận chìa khóa.</span>",NOM="<span style='color:#d03238'>Chưa đúng hết rồi. Bấm Thử lại, những ý đúng được giữ nguyên.</span>";
+  if(it.t==="s"||it.t==="tf"){
+    var items=it.t==="s"?[{p:"",a:it.a}]:it.items.map(function(r){return{p:r[0],a:r[1]}});
+    var labels=it.t==="s"?it.o:it.l,ord=labels.map(function(_,i){return i}),ans=[],wrap=[];
+    if(it.t==="s")ord=shuffle(ord);
+    var msg=mk("div","pmsg"),rt=mk("button","pbtn g prt","↺ Thử lại"),nx=mk("button","pbtn pnx","Tiếp theo ➜");rt.hidden=nx.hidden=true;
+    items.forEach(function(x){var d=mk("div","pit");if(x.p)d.appendChild(mk("p","",esc(x.p)));var o=mk("div","pos"+(it.t==="tf"?" row":""));d.appendChild(o);b.appendChild(d);wrap.push(o)});
+    var fill=function(){wrap.forEach(function(o,k){o.innerHTML="";ord.forEach(function(oi){var bt=mk("button","po");bt.textContent=labels[oi];bt._o=oi;bt.onclick=function(){if(bt.disabled)return;ans[k]=oi;paint()};o.appendChild(bt)})})};
+    var paint=function(){var all=true,ok=true;
+      wrap.forEach(function(o,k){var a=ans[k],c=items[k].a;if(a===undefined)all=false;else if(a!==c)ok=false;
+        [].forEach.call(o.children,function(bt){bt.disabled=a!==undefined;bt.className="po"+(a===bt._o?(a===c?" ok":" no"):"")})});
+      rt.hidden=!(all&&!ok);nx.hidden=!(all&&ok);
+      msg.innerHTML=all?(ok?OKM+"<span class='pex'>"+esc(it.ex)+"</span>":NOM):""};
+    rt.onclick=function(){items.forEach(function(x,k){if(ans[k]!==x.a)delete ans[k]});if(it.t==="s")ord=shuffle(ord);fill();paint()};
+    nx.onclick=ctl.next;b.appendChild(msg);b.appendChild(rt);b.appendChild(nx);fill();paint();
+  }else if(multi){
+    var sel={},wr=[],chk=false,okk=false;
+    var bx=mk("div","pbox"),fb=mk("div","pfb"),pr=mk("div","prow"),hn=mk("button","pbtn g phn","💡 Gợi ý"),ck=mk("button","pbtn pck","✔ Kiểm tra"),mx=mk("button","pbtn pnx","Tiếp tục ➜");mx.hidden=true;
+    var isC=function(i){return it.a.indexOf(i)>-1};
+    var bts=it.o.map(function(t,i){var bt=mk("button","pi2","<span>🔹</span><b></b><i></i>");bt.querySelector("b").textContent=t;bt.onclick=function(){if(okk)return;sel[i]=!sel[i];chk=false;wr=[];paint()};bx.appendChild(bt);return bt});
+    var paint=function(msg,cls){
+      bts.forEach(function(bt,i){var cl="pi2",m="";if(okk){if(isC(i))cl+=" ok"}else if(wr.indexOf(i)>-1){cl+=" no";m="✖️"}else if(sel[i]){cl+=chk?" ok":" sel"}
+        bt.className=cl;bt.lastChild.textContent=m;bt.style.pointerEvents=okk?"none":""});
+      if(okk){fb.className="pfb good";fb.textContent="🎉 "+it.ex}
+      else if(msg){fb.className="pfb "+(cls||"");fb.textContent=msg}
+      else{fb.className="pfb";fb.textContent="💭 Làm xong rồi bấm Kiểm tra nhé. Cần giúp thì bấm 💡 Gợi ý."}
+      mx.hidden=!okk};
+    hn.onclick=function(){paint("💡 "+it.hint,"hint")};
+    ck.onclick=function(){var bad=[],miss=0,any=0;
+      it.o.forEach(function(_,i){if(sel[i])any++;if(sel[i]&&!isC(i))bad.push(i);if(isC(i)&&!sel[i])miss++});
+      if(!any){paint("👆 Em hãy chạm chọn ít nhất một ý rồi bấm Kiểm tra nhé.","bad");return}
+      if(!bad.length&&!miss){okk=true;paint();return}
+      bad.forEach(function(i){sel[i]=false});wr=bad;chk=true;
+      paint(bad.length?"Có ý chưa đúng (màu đỏ). Em xem lại rồi chọn lại nhé!":"Những ý em chọn đều đúng, nhưng còn thiếu. Em tìm thêm nhé!","bad")};
+    mx.onclick=ctl.next;pr.appendChild(hn);pr.appendChild(ck);
+    b.appendChild(bx);b.appendChild(fb);b.appendChild(pr);b.appendChild(mx);paint();
+  }else{
+    var P=it.pairs,n=P.length,ids=P.map(function(_,i){return i}),ro=shuffle(ids),a={},selk=null;
+    while(ro.join()===ids.join())ro=shuffle(ids);
+    b.appendChild(mk("p","pmh","Bấm một thẻ bên trái, rồi bấm thẻ đúng bên phải. Bấm lại vào thẻ đã nối để gỡ ra."));
+    var mt=mk("div","pmt"),ca=mk("div","pcol",'<div class="plab">Cột A</div>'),cb=mk("div","pcol",'<div class="plab">Cột B</div>');
+    var L2=P.map(function(p,k){var c=mk("button","pmc pml","<b></b><i class='pbd'></i>");c.firstChild.textContent=p[0];c.onclick=function(){if(full())return;if(a[k]!==undefined){delete a[k];selk=null}else selk=(selk===k?null:k);paint()};ca.appendChild(c);return c});
+    var R2=[];P.forEach(function(p,oi){var c=mk("button","pmc pmr","<b></b><i class='pbd'></i>");c.firstChild.textContent=p[1];c.onclick=function(){if(full())return;var f=-1;for(var k=0;k<n;k++)if(a[k]===oi)f=k;
+      if(f>=0)delete a[f];else if(selk!==null){a[selk]=oi;selk=null}paint()};R2[oi]=c});
+    var place=function(){ro.forEach(function(oi){cb.appendChild(R2[oi])})};place();
+    mt.appendChild(ca);mt.appendChild(cb);b.appendChild(mt);
+    var msg2=mk("div","pmsg"),rt2=mk("button","pbtn g prt","↺ Thử lại"),nx2=mk("button","pbtn pnx","Tiếp theo ➜");rt2.hidden=nx2.hidden=true;
+    var full=function(){for(var k=0;k<n;k++)if(a[k]===undefined)return false;return true};
+    var paint=function(){var all=full(),ok=true,own={};
+      for(var k=0;k<n;k++){if(a[k]!==undefined){own[a[k]]=k;if(a[k]!==k)ok=false}}
+      L2.forEach(function(c,k){var cl="pmc pml",t="";if(a[k]!==undefined){cl+=all?(a[k]===k?" ok":" no"):" lk";t=k+1}else if(selk===k)cl+=" sel";c.className=cl;c.lastChild.textContent=t});
+      R2.forEach(function(c,oi){var k=own[oi],cl="pmc pmr",t="";if(k!==undefined){cl+=all?(a[k]===k?" ok":" no"):" lk";t=k+1}c.className=cl;c.lastChild.textContent=t});
+      rt2.hidden=!(all&&!ok);nx2.hidden=!(all&&ok);
+      msg2.innerHTML=all?(ok?OKM+"<span class='pex'>"+esc(it.ex)+"</span>":NOM):""};
+    rt2.onclick=function(){for(var k=0;k<n;k++)if(a[k]!==k)delete a[k];selk=null;ro=shuffle(ids);place();paint()};
+    nx2.onclick=ctl.next;b.appendChild(msg2);b.appendChild(rt2);b.appendChild(nx2);paint();
+  }
+  return e;
+}
+function buildPrac(m,list,K,onAll){
+  var sec=mk("section","prac locked"),N=list.length,f=0,sel=0,els2=[];
+  sec.innerHTML='<h3 class="ph3">📝 Câu hỏi luyện tập</h3><p class="plock">🔒 Xong hết '+K+' thẻ để mở câu hỏi luyện tập!</p><div class="pbody"><div class="keys2"><b class="kt"></b><div class="dots2"></div></div><div class="ptabs" role="tablist" aria-label="Chọn câu luyện tập"></div><div class="pflow"></div><p class="pdone" hidden>🎉 Em đã mở khóa đủ '+N+' chìa khóa! Em nhận được ⭐ rồi nhé!</p></div>';
+  var flow=sec.querySelector(".pflow"),kt=sec.querySelector(".kt"),dt=sec.querySelector(".dots2"),pd=sec.querySelector(".pdone"),tb=sec.querySelector(".ptabs");
+  function refresh(go){
+    els2.forEach(function(e,i){var d=i<f;e.hidden=i!==sel;e.classList.toggle("done",d);e.classList.toggle("open",d&&i===sel);e.querySelector(".pst").textContent=d?"✅":(i===f?"🔑":"")});
+    tb.innerHTML="";
+    for(var k=0;k<N;k++)(function(k){var b=mk("button","ptab"+(k===sel?" cur":"")+(k<f?" done":""),(k<f?"✅ ":k>f?"🔒 ":"🔑 ")+"Câu "+(k+1));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===sel);b.disabled=k>f;b.onclick=function(){sel=k;refresh(false)};tb.appendChild(b)})(k);
+    kt.textContent="🔑 "+f+"/"+N;var h="";for(var q=0;q<N;q++)h+="<i class='dt"+(q<f?" on":"")+"'></i>";dt.innerHTML=h;pd.hidden=f<N;
+    if(go){var t=f<N?tb:pd;setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"})},60)}}
+  list.forEach(function(it,i){var e=pracSec(it,i,{next:function(){if(i!==f)return;f++;sel=f<N?f:N-1;refresh(true);if(f===N)onAll()}});flow.appendChild(e);els2.push(e)});
+  refresh(false);return sec;
+}
+var KEY="spark1-bai09-12-stars",got={};
+try{got=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){got={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+var app=document.getElementById("app");
+var NAVL='<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M19 5 5 20l14 15Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>';
+var NAVR='<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M5 5l14 15L5 35Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>';
+var CHAT='<div class="phone"><div class="ph"><span class="bk">‹</span><span class="av">👧</span><div><b>Nhóm lớp 3A</b><small>12 thành viên</small></div></div><div class="pb"><div class="mrow"><span class="av2 a1">👦</span><div><small class="nm">Nam</small><div class="bub">Bạn vẽ xấu quá 😝</div><small class="tm">19:42</small></div></div><div class="mrow"><span class="av2 a2">👦</span><div><small class="nm">Minh</small><div class="bub">Đừng chơi với bạn ấy nữa!</div><small class="tm">19:43</small></div></div><div class="seen">😢 Lan đã xem · không ai trả lời…</div></div><div class="pi"><span class="plus">✚</span><span class="inp">Nhập tin nhắn…</span><span>😛</span><span>➤</span></div></div>';
+var CARD1='<p>Là dùng <span class="hl">điện thoại, máy tính…</span> để làm người khác buồn, sợ hãi hoặc xấu hổ.</p><ul><li>Viết bình luận xấu về ai đó</li><li>Gửi tin nhắn ác ý, đe dọa</li></ul>';
+function flow(a){return '<div class="fr">'+a.map(function(x){return typeof x==="string"?'<span class="ar">➜</span>':Array.isArray(x)?'<span class="fi"><span class="fe">'+x[0]+'</span><span class="ft">'+x[1]+'</span></span>':'<span class="chipg">'+x.chip+'</span>'}).join("")+'</div>'}
+function aiPhone(ok){var u=ok?["Giúp mình nhắn xin lỗi bạn nhé","19:40"]:["Viết câu chê bạn Nam đi","19:41"],r=ok?["Mình xin lỗi bạn nhé. Lần sau mình sẽ nói chuyện nhẹ nhàng hơn.","19:40"]:["Bạn thật dở tệ!","19:41"];
+return '<div class="col"><div class="mk">'+(ok?"✅":"❌")+'</div><div class="phone sm"><div class="ph"><span class="bk">‹</span><span class="av">🤖</span><div><b>Trợ lý AI</b><small>đang hoạt động</small></div></div><div class="pb"><div class="mrow me"><div class="r"><div class="bub bl">'+u[0]+'</div><small class="tm">Em · '+u[1]+'</small></div><span class="av2 a1">👦</span></div><div class="mrow"><span class="av2 a3">🤖</span><div><div class="bub '+(ok?"gr":"")+'">'+r[0]+'</div><small class="tm">AI · '+r[1]+'</small></div></div></div><div class="pi"><span class="plus">✚</span><span class="inp">Nhập tin nhắn…</span><span>➤</span></div></div></div>'}
+function dist(qs,cs){var n=qs.length,k=cs.length,base=Math.floor(n/k),ex=n%k,at=0;cs.forEach(function(c,i){var l=base+(i<ex?1:0);c.qs=(c.qs||[]).concat(qs.slice(at,at+l));at+=l})}
+function mini(h,t,ok){return '<div class="mini"><span class="bd">'+(ok?"✅":"❌")+'</span><div class="mh"><span>'+h[0]+'</span><span>'+h[1]+'</span></div><div class="mb '+(ok?"ok":"no")+'">'+t+'</div></div>'}
+var PW='IC#gs6l3v3l!';
+var M2=[
+{icon:"🔑",title:"Mật khẩu an toàn",sub:"Password",art:'<div class="pw">'+PW+'</div><div class="pwc"><span class="chipg">8+ kí tự</span><span class="chipg">abc</span><span class="chipg">ABC</span><span class="chipg">123</span><span class="chipg">! @ #</span></div>',body:'<p>Mật khẩu là chuỗi kí tự bí mật do em tự đặt. Mật khẩu mạnh cần:</p><ul><li>Dài ít nhất <span class="hl">8 kí tự</span></li><li>Có số (0, 1, 2…)</li><li>Chữ <b>thường</b> (a, b, c…) và chữ <b>IN</b> (A, B, C…)</li><li>Kí tự <b>đặc biệt</b> (! @ #…)</li></ul><p>Ví dụ: <span class="hl">'+PW+'</span></p>',qs:[{q:"Mật khẩu an toàn cần dài ít nhất bao nhiêu kí tự?",o:["4","8","2"],a:1,e:"Mật khẩu an toàn dài ít nhất 8 kí tự."}]},
+{icon:"🆔",title:"Dữ liệu cá nhân",sub:"Personal data",art:'<div class="prof"><div class="pcard"><span class="pe">🧒</span><div class="pf"><div>Họ tên: <i class="bl2"></i></div><div>Ngày sinh: <i class="bl2"></i></div><div>Địa chỉ: <i class="bl2"></i></div><div>Điện thoại: <i class="bl2"></i></div></div></div>'+flow([["📍","Vị trí GPS"],["🔒","Giữ kín"]]).replace('class="fr"','class="fr" style="margin:0"')+'</div>',body:'<p>Là thông tin về riêng em: <span class="hl">họ tên, ngày sinh, địa chỉ nhà, số điện thoại, trường học, vị trí GPS</span>, nơi em hay đến…<br>GPS là hệ thống vệ tinh giúp biết một vật đang ở đâu trên Trái Đất.</p>',qs:[{q:"Hệ thống GPS giúp làm gì?",o:["Xác định vị trí của một vật trên Trái Đất","Gửi tin nhắn","Đặt mật khẩu"],a:0,e:"GPS giúp xác định vị trí của một vật trên Trái Đất."}]},
+{icon:"⚠️",title:"Nếu bị lộ thì sao?",art:flow([["🔓","Dữ liệu bị lộ"],"a",["🦹","Kẻ xấu"],"a",["💸","Lừa đảo, tống tiền"]]),body:'<p>Kẻ xấu có thể dùng để <b>lừa đảo, tống tiền, chiếm tài sản</b>, làm em tổn thương cả vật chất lẫn tinh thần.</p>',qs:[{q:"Nếu dữ liệu cá nhân bị lộ, kẻ xấu có thể làm gì?",o:["Tặng quà cho em","Lừa đảo hoặc tống tiền","Không có chuyện gì xảy ra"],a:1,e:"Kẻ xấu có thể lừa đảo hoặc tống tiền khi có dữ liệu của em."}]},
+{icon:"📸",title:"Internet nhớ rất lâu",art:flow([["📸","Đăng ảnh"],"a",["🌐","Internet"],"a",["♾️","Khó xóa mãi mãi"]]),body:'<p>Ảnh đã đăng lên mạng thì <span class="hl">không thể xóa hẳn mãi mãi</span>. Ảnh cũng có thể vô tình lộ nơi em ở hay trường em học. Nghĩ kỹ trước khi đăng!</p>',qs:[{q:"Ảnh đã đăng lên mạng thì thế nào?",o:["Chỉ mình em nhìn thấy","Rất khó xóa hết hoàn toàn","Biến mất sau một ngày"],a:1,e:"Ảnh đã đăng lên mạng rất khó xóa hết hoàn toàn."}]},
+{icon:"🤝",title:"Chọn bạn trực tuyến",art:'<div class="pair">'+mini(["💬","Người lạ"],"Cho mình địa chỉ nhà bạn nhé!",false)+mini(["💬","Bạn cùng lớp"],"Cuối tuần mình chơi game cùng nhau nhé!",true)+'</div>',body:'<p>Nên kết bạn với người em <b>biết ngoài đời</b>, như bạn cùng lớp. Ai xin địa chỉ, số điện thoại, mật khẩu hay ảnh của em thì <span class="hl">không phải bạn tốt</span>. Gặp người lạ có lời lẽ khiếm nhã: <b>kể ngay với ba mẹ hoặc thầy cô</b>.</p>',qs:[{q:"Bạn mới quen trên mạng xin mật khẩu của em. Em nên làm gì?",o:["Không đưa, bạn tốt không xin mật khẩu","Đưa, nếu bạn xin lịch sự"],a:0,e:"Không ai cần biết mật khẩu của em."}]},
+{icon:"🤖",title:"Mật khẩu và AI",sub:"Đọc thêm",art:'<div class="pair">'+mini(["🤖","AI"],"Mật khẩu email của em là Rian1234!",false)+mini(["🤖","AI"],"Giúp em tạo mật khẩu mạnh nhé!",true)+'</div>',body:'<p>Không nhập mật khẩu hay dữ liệu cá nhân vào AI hoặc website lạ. Cần hỏi AI thì dùng <span class="hl">thông tin giả</span> hoặc hỏi chung chung, ví dụ: “Cách tạo mật khẩu mạnh là gì?”</p>',qs:[{q:"Yêu cầu nào an toàn hơn khi hỏi AI?",o:["“AI ơi, mật khẩu email của em là Rian1234!, kiểm tra giúp em nhé.”","“AI ơi, giúp em cách tạo mật khẩu mạnh nhé.”"],a:1,e:"Không nhập mật khẩu thật vào AI, chỉ hỏi cách làm chung chung."}]}
+];
+var M3=[
+{icon:"🦠",title:"Bảo mật máy tính",art:flow([["🔑","Mật khẩu"],["➕","+"],["🛡️","Chống virus"],"a",["💻","Máy tính an toàn"]]),body:'<p>Giúp tránh <b>phần mềm độc hại</b>, chống kẻ xấu tấn công và không bị mất thông tin cá nhân.<br>Có 2 cách: <span class="hl">đặt mật khẩu</span> và <span class="hl">dùng phần mềm chống virus</span>.</p>',qs:[{q:"Phần mềm chống virus giúp gì?",o:["Sạc pin nhanh hơn","Làm màn hình sáng hơn","Bảo vệ máy khỏi phần mềm độc hại"],a:2,e:"Phần mềm chống virus bảo vệ máy khỏi phần mềm độc hại."}]},
+{icon:"🔑",title:"Giữ bí mật mật khẩu",art:flow([["📧","Email"],["🔑","Mật khẩu 1"],["🎮","Game"],["🔑","Mật khẩu 2"],["📚","Học tập"],["🔑","Mật khẩu 3"],{chip:"Mỗi nơi một mật khẩu"}]),body:'<ul><li>Không chia sẻ mật khẩu với người khác</li><li>Mỗi tài khoản một mật khẩu khác nhau</li><li>Không dùng tên, ngày sinh… làm mật khẩu</li><li>Nên sao lưu dữ liệu ở nhiều nơi</li></ul>',qs:[{q:"Em có nên dùng ngày sinh làm mật khẩu không?",o:["Có, vì dễ nhớ","Không, vì rất dễ bị đoán"],a:1,e:"Ngày sinh rất dễ bị đoán nên không dùng làm mật khẩu."}]},
+{icon:"💻",title:"Dùng thiết bị an toàn",art:flow([["🖥️","Máy trên bàn phẳng"],["✅",""],["🥤","Nước đổ vào máy"],["❌",""]]),body:'<ul><li>Đặt máy cố định trên bàn, <b>không để trên đệm</b></li><li>Tránh bụi bẩn và ẩm ướt</li><li><b>Không để nước, thức ăn</b> gần máy</li><li>Không đặt vật nặng lên thiết bị</li></ul>',qs:[{q:"Cốc nước nên đặt ở đâu khi em dùng máy tính?",o:["Ngay cạnh bàn phím","Xa máy tính"],a:1,e:"Nước đổ vào máy có thể làm hỏng máy, nên để xa máy tính."}]},
+{icon:"🔌",title:"Sạc pin và mang đi",art:flow([["🔌","Sạc trên mặt phẳng"],["📱","Cáp đi kèm"],["✅",""],["🎮","Vừa sạc vừa chơi"],["❌",""]]),body:'<ul><li><b>Không cắm sạc</b> khi đang dùng điện thoại</li><li>Sạc trên mặt phẳng, dùng cáp đi kèm máy</li><li>Tắt máy trước khi mang đi</li><li>Dùng balo chống nước, chống sốc</li><li>Laptop: không xách bằng màn hình, không để trong xe quá nóng hay quá lạnh</li></ul>',qs:[{q:"Em có nên vừa sạc vừa chơi điện thoại không?",o:["Không, để tránh cháy nổ","Có, không sao cả"],a:0,e:"Vừa sạc vừa dùng có thể gây nóng máy, cháy nổ."}]},
+{icon:"🧽",title:"Chăm sóc máy",art:flow([["⌨️","Bàn phím"],"a",["🧺","Che khi không dùng"],"a",["✨","Sạch, không bụi"]]),body:'<p>Vệ sinh thường xuyên để máy chạy tốt. Che bàn phím khi không dùng để <span class="hl">tránh bụi</span>.</p>',qs:[{q:"Em nên vệ sinh máy tính thường xuyên để làm gì?",o:["Để máy nặng hơn","Để máy hết pin","Để máy hoạt động tốt hơn"],a:2,e:"Vệ sinh thường xuyên giúp máy chạy tốt."}]},
+{icon:"🛑",title:"Bảo vệ tài khoản AI",sub:"Đọc thêm",art:'<div class="prof"><div class="win"><div class="wt">Trang lạ</div><div class="wb"><div class="gf">🎁</div>Bạn đã trúng thưởng!<br>Tải tệp ngay!!!<br><span class="wbtn">TẢI NGAY</span></div></div>'+flow([["🛑","DỪNG LẠI"],"a",["🔍","Kiểm tra"],"a",["🧑‍🏫","Hỏi người lớn"]]).replace('class="fr"','class="fr" style="margin:0"')+'</div>',body:'<p>Bảo vệ tài khoản AI như tài khoản học tập hay email. Gặp yêu cầu mở liên kết, tải tệp, cài ứng dụng: <span class="hl">DỪNG LẠI!</span> Kiểm tra nguồn, đọc kỹ địa chỉ, nếu chưa chắc thì <b>hỏi thầy cô hoặc người lớn</b>.</p>',qs:[{q:"Có người gửi đường link lạ, bảo em tải tệp hoặc cài ứng dụng. Em nên làm gì?",o:["DỪNG LẠI, kiểm tra nguồn và hỏi người lớn tin cậy","Bấm ngay cho nhanh","Gửi mật khẩu để họ kiểm tra giúp"],a:0,e:"Luôn dừng lại, kiểm tra và hỏi người lớn tin cậy."}]}
+];
+function POS(ok){var scene='<rect x="40" y="112" width="42" height="7" rx="2" fill="#8d8aa5"/><rect x="44" y="119" width="6" height="42" fill="#8d8aa5"/><rect x="72" y="119" width="6" height="42" fill="#8d8aa5"/><rect x="118" y="100" width="66" height="7" rx="2" fill="#b98a5a"/><rect x="174" y="107" width="6" height="54" fill="#b98a5a"/><rect x="130" y="66" width="38" height="24" rx="4" fill="#3b3a4d"/><rect x="146" y="90" width="6" height="10" fill="#3b3a4d"/>';
+var L='stroke="#2f7cf0" stroke-width="9" stroke-linecap="round" fill="none"';
+var fig=ok?'<circle cx="62" cy="48" r="13" fill="#ffd2a8"/><path d="M62 64V108L100 108V150M62 76L112 96" '+L+'/>':'<circle cx="82" cy="58" r="13" fill="#ffd2a8"/><path d="M56 108L76 74M56 108L96 100L74 134M76 76L116 92" '+L+'/>';
+return '<div class="pn"><div class="pp"><span class="bd">'+(ok?"✅":"❌")+'</span><svg viewBox="0 0 200 170" aria-hidden="true">'+scene+fig+'</svg></div><span>'+(ok?"Lưng thẳng, chân phẳng":"Cúi sát màn hình")+'</span></div>'}
+var TIPS={m1:'Gặp tin nhắn ác ý: <b>không trả đũa, không im lặng</b> – hãy kể cho người lớn tin cậy!',m3:'Máy tính an toàn = <b>mật khẩu + chống virus</b>. Gặp link lạ: <b>DỪNG – KIỂM TRA – HỎI</b>.',m2:'Mật khẩu: <b>dài – lẫn lộn – bí mật</b>. Thông tin riêng: <b>nghĩ kỹ rồi mới chia sẻ</b>!',m4:'Mắt nghỉ <b>20-20-20</b>, lưng thẳng, tay thả lỏng, và <b>nghỉ 5 phút sau mỗi 60 phút</b>!'};
+var M4=[
+{icon:"📱",title:"Thời gian sử dụng thiết bị",sub:"Screen time",art:flow([["📺","Xem tivi"],["🎮","Chơi game"],["💬","Nhắn tin"],["💻","Tìm thông tin"]]),body:'<p>Là thời gian em dùng tivi, điện thoại, máy tính hay máy chơi game.</p><p>Ví dụ: xem tivi cùng gia đình, chơi game, nhắn tin, tìm thông tin trên máy tính.</p>',qs:[{q:"Hoạt động nào là screen time?",o:["Xem tivi cùng gia đình","Chạy nhảy ngoài sân","Đọc truyện giấy"],a:0,e:"Xem tivi là thời gian dùng thiết bị (screen time)."}]},
+{icon:"🖐️",title:"Hội chứng RSI",sub:"Repetitive Strain Injury",art:flow([["🖐️","Gõ, bấm lặp lại"],"a",["⏳","Không nghỉ"],"a",["😖","Đau tay, cổ, vai"]]),body:'<p>Dùng máy tính nhiều, lặp đi lặp lại mà <b>không nghỉ</b> có thể làm đau cơ, gân, dây thần kinh ở <span class="hl">tay, cổ tay, vai, cổ</span>, cột sống. Dùng nhiều quá cũng dễ mệt mắt và mất thời gian bên người thân.</p>',qs:[{q:"Hội chứng RSI xảy ra khi nào?",o:["Khi ăn quá nhiều","Khi dùng máy lặp đi lặp lại, kéo dài mà không nghỉ","Khi ngủ đủ giấc"],a:1,e:"RSI do lặp đi lặp lại kéo dài mà không nghỉ."}]},
+{icon:"👀",title:"Phương pháp 20 – 20 – 20",art:flow([["💻","Nhìn màn hình 20 phút"],"a",["🌳","Nhìn xa ~6 m (20 feet)"],"a",["⏱️","Trong 20 giây"],"a",["😊","Mắt khỏe"]]),body:'<p>Cứ <span class="hl">20 phút</span>, nhìn vật cách xa khoảng <span class="hl">20 feet</span> (gần 6 mét) trong <span class="hl">20 giây</span> để mắt được nghỉ. Thử ở trò chơi bên dưới nhé!</p>',qs:[{q:"Phương pháp 20 – 20 – 20 là gì?",o:["Cứ 20 phút nhìn xa khoảng 20 feet trong 20 giây để mắt nghỉ","Chơi game 20 phút, xem tivi 20 phút, ngủ 20 phút","Gõ bàn phím 20 lần mỗi 20 giây"],a:0,e:"Giúp mắt đỡ mỏi."}]},
+{icon:"🪑",title:"Ngồi đúng tư thế",sub:"Posture",art:'<div class="pstr">'+POS(true)+POS(false)+'</div>',body:'<ul><li>Lưng thẳng, vai thả lỏng</li><li>Hai chân đặt phẳng trên sàn</li><li>Cẳng tay và cổ tay thẳng với mặt bàn</li><li>Không cúi sát màn hình, không vắt chéo chân</li></ul>',qs:[{q:"Hai chân em nên đặt thế nào khi ngồi máy tính?",o:["Bắt chéo","Co lên ghế","Phẳng trên sàn"],a:2,e:"Chân đặt phẳng giúp ngồi vững, lưng thẳng."}]},
+{icon:"🖱️",title:"Công thái học",sub:"Ergonomics",art:flow([["🖱️","Chuột thường"],"a",["🖐️","Chuột công thái học: tay thẳng, thoải mái"],["⌨️","Bàn phím công thái học"]]),body:'<p>Là khoa học thiết kế giúp em <span class="hl">làm việc an toàn</span>, giữ tư thế đúng, giảm áp lực cho cơ thể. Ví dụ: <b>chuột công thái học</b> và <b>bàn phím công thái học</b>.</p>',qs:[{q:"Công thái học (Ergonomics) là gì?",o:["Trò chơi trên máy tính","Khoa học thiết kế giúp làm việc an toàn, giữ tư thế đúng","Phần mềm diệt virus"],a:1,e:"Công thái học là khoa học thiết kế giúp làm việc an toàn."}]},
+{icon:"🤖",title:"Dùng AI hợp lí",sub:"Đọc thêm",art:flow([["🤔","Nghĩ trước"],"a",["💬","Hỏi AI gợi ý"],"a",["✏️","Tự làm"],"a",["😴","Nghỉ ngơi"]]),body:'<p>AI chỉ <b>hỗ trợ</b> học tập, không thay em suy nghĩ, tự viết, tự vẽ, luyện tập hay vận động. Em cần cân bằng giữa dùng thiết bị, dùng AI và nghỉ ngơi.</p>',qs:[{q:"Khi học cùng AI, bước đầu tiên em nên làm gì?",o:["Nhập mật khẩu để AI giúp bảo vệ","Nhờ AI làm hộ toàn bộ bài","Suy nghĩ trước khi hỏi AI"],a:2,e:"Hãy tự suy nghĩ trước rồi mới hỏi AI gợi ý."}]}
+];
+function cardsFor(m){
+  var parts=m.html.split(/(?=<h3>)/).filter(function(x){return x.trim()}).map(function(p){var t=p.match(/<h3>(.*?)<\/h3>/);return{title:(t?t[1]:"").replace(/^\d+\.\s*/,""),body:p.replace(/<h3>.*?<\/h3>/,"")}});
+  var cs;
+  if(m.id==="m1"){
+    var dd=parts[0].body.match(/<div class="def" style="border-color:#ff8a3d">[\s\S]*?<\/div>/)[0];
+    cs=[{icon:"😢",title:"Bắt nạt trực tuyến",sub:"Cyberbullying",art:CHAT,body:CARD1,qs:[{q:"Em thấy bạn viết bình luận ác ý trên bài đăng của một bạn khác. Đó có phải bắt nạt trực tuyến không?",o:["Có, vì làm bạn buồn","Không, chỉ là đùa thôi"],a:0,e:"Làm bạn buồn bằng công nghệ là bắt nạt, dù nói là đùa."}]},
+      {icon:"🌪️",title:"Digital Drama",sub:"Drama số",art:flow([["😠","Cãi vã"],"a",["🗣️","Tin đồn"],"a",["🖼️","Ảnh bịa đặt"],"a",["😞","Bạn bị tổn thương"]]),body:'<p>Là cãi vã, tin đồn, hình ảnh bịa đặt giữa bạn bè hoặc người quen <span class="hl">qua mạng hay tin nhắn</span>. Những lời đó làm bạn bị tổn thương.</p>',qs:[{q:"Cãi vã và tin đồn giữa bạn bè qua mạng gọi là gì?",o:["Digital Drama","Hacker","Media Balance"],a:0,e:"Cãi vã và tin đồn qua mạng gọi là Digital Drama."}]},
+      {icon:'<span class="sos">SOS</span>',title:"Nếu em gặp chuyện này",art:flow([["😰","Em gặp chuyện"],"a",["📣","Nói ngay!"],"a",["👨‍👩‍👧","Ba mẹ"],["🧑‍🏫","Thầy cô"]]),body:'<ul><li>Đừng im lặng</li><li><span class="hl">Nói ngay</span> với ba mẹ hoặc thầy cô</li><li>Không hẹn gặp người lạ để “nói cho rõ”</li></ul><p>Tin nhắn hay ảnh đã đăng lên mạng rất khó xóa hết, nên hãy cân nhắc trước khi gửi.</p>',qs:[{q:"Nếu bị bắt nạt trên mạng, em KHÔNG nên làm gì?",o:["Kể với ba mẹ","Im lặng chịu đựng một mình","Kể với thầy cô"],a:1,e:"Đừng im lặng chịu đựng, hãy nói với người lớn tin cậy."}]},
+      {icon:"📺",title:"Phương tiện truyền thông",sub:"Media",art:flow([["📺","Tivi"],["📱","Điện thoại"],["🎧","Nhạc"],["📰","Tin tức"]])+flow([["🏃","Vận động"],["📚","Học"],["👨‍👩‍👧","Gia đình"],["📱","Thiết bị"],{chip:"Cân bằng = vui + khỏe"}]),body:'<p>Là công cụ truyền thông tin đến mọi người (tivi, mạng xã hội, video…).<br><b>Cân bằng:</b> dùng vừa phải, còn thời gian chơi với bạn bè, gia đình và vận động.<br>Ngồi máy lâu thì <span class="hl">nghỉ 5 phút sau mỗi 60 phút</span>.</p>',qs:[{q:"Media (phương tiện truyền thông) là gì?",o:["Một loại virus","Công cụ, cách thức truyền thông tin đến mọi người","Một mật khẩu"],a:1,e:"Media là công cụ, cách thức truyền thông tin đến mọi người."}]},
+      {icon:"🤖",title:"AI và lời nói tử tế",sub:"Đọc thêm",art:'<div class="duo">'+aiPhone(true)+aiPhone(false)+'</div>',body:'<p>AI có thể giúp em viết lời cảm ơn, lời khen, lời nhắc lịch sự.<br><b>Không</b> dùng AI để trêu chọc, chế giễu, xúc phạm hay bịa chuyện về người khác.<br>Em vẫn <span class="hl">chịu trách nhiệm</span> với điều mình gửi đi, dù có AI giúp.<br>Trước khi gửi, hãy tự hỏi:</p>'+flow([["✅","Đúng không?"],"a",["😢","Có làm ai buồn không?"],"a",["🔒","Có lộ chuyện riêng tư không?"],"a",["🙋","Em có dám chịu trách nhiệm không?"]]),qs:[{q:"AI giúp em viết một lời nào là phù hợp?",o:["“Mình rất thích ý tưởng của bạn!”","Một chuyện bịa về bạn","“Bạn thật dở tệ!”"],a:0,e:"Lời khen chân thành, tử tế là lời phù hợp."}]}];
+  }else if(m.id==="m2"){
+    cs=M2;
+  }else if(m.id==="m3"){
+    cs=M3;
+  }else if(m.id==="m4"){
+    cs=M4;
+  }else{
+    cs=parts.map(function(p){return{icon:m.icon,title:p.title,body:p.body}});dist(m.qs,cs);
+  }
+  return cs;
+}
+M.forEach(function(m){
+  var cards=cardsFor(m),K=cards.length,cur=0,unlocked=0,fin=[];
+  var d=document.createElement("section");d.hidden=true;d.className="mission";d.id=m.id;d.style.setProperty("--c",m.c);
+  var P=m.id==="m1"?{bg:"#ffe5df",dk:"#c8402a",sh:"#d9553a"}:{bg:"color-mix(in srgb,"+m.c+" 14%,#fff)",dk:"color-mix(in srgb,"+m.c+" 75%,#000)",sh:"color-mix(in srgb,"+m.c+" 75%,#000)"};
+  d.style.setProperty("--bg",P.bg);d.style.setProperty("--dk",P.dk);d.style.setProperty("--sh",P.sh);
+  var tail=m.id==="m1"?"Xong hết "+K+" thẻ là mở khóa phần chơi game!":"Xong hết "+K+" thẻ là mở khóa phần luyện tập!";
+  d.innerHTML='<h2 class="mt"><span class="ico">'+m.icon+'</span><span>'+m.title+'</span><span class="tick">⭐</span></h2><div class="body"><div class="eh"><i>📖</i>Em học · Thẻ ghi nhớ</div><p class="es">Lật thẻ, đọc, rồi trả lời đúng câu ⚡ Kiểm tra nhanh ở mặt sau để mở thẻ tiếp theo. '+tail+'</p><div class="deckbar"><span class="cnt"></span><div class="dots"></div></div><div class="deck"><button type="button" class="nav prev" aria-label="Thẻ trước">'+NAVL+'</button><div class="stage"></div><button type="button" class="nav next" aria-label="Thẻ sau">'+NAVR+'</button></div><p class="hint" aria-live="polite"></p>'+(TIPS[m.id]?'<div class="tip"><span class="ti">💡</span><p><b>Nhớ nhé:</b> '+TIPS[m.id]+'</p></div>':'')+'</div>';
+  var prac=buildPrac(m,PR[m.id],K,function(){if(!got[m.id]){got[m.id]=1;save();render(true)}});d.appendChild(prac);
+  var stage=d.querySelector(".stage"),dots=d.querySelector(".dots"),cnt=d.querySelector(".cnt"),hint=d.querySelector(".hint"),prev=d.querySelector(".prev"),next=d.querySelector(".next");
+  var els=[],dotEls=[];
+  function setFlip(i,on){var c=els[i];c.classList.toggle("flipped",on);c.querySelector(".front").inert=on;c.querySelector(".back").inert=!on}
+  function go(i){cur=i;els.forEach(function(c,j){c.classList.toggle("show",j===i);setFlip(j,false)});ui()}
+  function ui(){
+    cnt.textContent="Thẻ "+(cur+1)+" / "+K;
+    dotEls.forEach(function(b,j){var open=j<=unlocked;b.disabled=!open;b.className="dot"+(open?" open":"")+(j===cur?" cur":"");b.textContent=open?j+1:"🔒"});
+    prev.disabled=cur===0;next.disabled=cur>=unlocked||cur>=K-1;
+    hint.textContent=!fin[cur]?"🔒 Lật thẻ và trả lời đúng câu hỏi nhanh để mở thẻ tiếp theo!":(cur<K-1?"✅ Giỏi lắm! Bấm ▶ để sang thẻ tiếp theo.":"🎉 Em đã học xong các thẻ! Kéo xuống làm câu hỏi luyện tập nhé.");
+  }
+  function cardDone(i){
+    if(fin[i])return;fin[i]=true;
+    if(i===unlocked&&unlocked<K-1)unlocked++;
+    m.cnt=fin.filter(Boolean).length;updateTabs();ui();
+    if(fin.length===K&&fin.every(Boolean)){prac.classList.remove("locked");ui()}
+  }
+  cards.forEach(function(c,i){
+    var el=document.createElement("div");el.className="card";
+    var hd='<div class="ch"><span class="em">'+c.icon+'</span><h3>'+c.title+'</h3></div><div class="cb">'+c.body+'</div>';
+    el.innerHTML='<div class="face front" role="button" tabindex="0" aria-label="Lật thẻ: '+c.title+'"><div class="cv"><span class="em">'+c.icon+'</span><div><h3>'+c.title+'</h3>'+(c.sub?'<p class="sub">'+c.sub+'</p>':'')+'</div></div>'+'<div class="art">'+(c.art||'')+'</div><div class="fl0">👆 Bấm vào thẻ để lật, đọc và làm câu hỏi nhanh</div></div><div class="face back">'+hd+'<div class="rd"><button type="button" class="read">✅ Em đã đọc</button></div><div class="qp"><p class="ql">⚡ KIỂM TRA NHANH</p><div class="qs"></div></div><div class="sp"></div><button type="button" class="fl">👆 Bấm để lật lại</button></div>';
+    var qs=el.querySelector(".qs"),left=c.qs.length;
+    c.qs.forEach(function(it){
+      var q=document.createElement("div");q.className="qi";
+      q.innerHTML=(it.sc?'<div class="sc">'+esc(it.sc)+'</div>':'')+'<p class="qt">'+esc(it.q)+'</p><div class="os"></div><div class="fb2" aria-live="polite"></div>';
+      var box=q.querySelector(".os"),fb=q.querySelector(".fb2");
+      it.o.forEach(function(t,oi){
+        var b=document.createElement("button");b.type="button";b.className="o";b.innerHTML="<i>"+"ABCDEF"[oi]+"</i><span></span>";b.lastChild.textContent=t;
+        b.onclick=function(){
+          if(oi===it.a){b.className="o ok";q.classList.add("solved");fb.className="fb2 ok";fb.textContent="🎉 Đúng rồi! "+it.e;if(--left===0)cardDone(i)}
+          else{b.className="o bad";fb.className="fb2 bad";fb.textContent="Chưa đúng, em thử lại nhé! 💪"}
+        };
+        box.appendChild(b);
+      });
+      qs.appendChild(q);
+    });
+    var fr=el.querySelector(".front");
+    fr.onclick=function(){setFlip(i,true)};
+    fr.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setFlip(i,true)}};
+    el.querySelector(".read").onclick=function(){el.classList.add("rev")};
+    el.querySelector(".fl").onclick=function(){setFlip(i,false)};
+    if(!c.qs.length)fin[i]=true;
+    stage.appendChild(el);els.push(el);
+    var db=document.createElement("button");db.type="button";db.setAttribute("aria-label","Thẻ "+(i+1));
+    db.onclick=function(){go(i)};dots.appendChild(db);dotEls.push(db);
+  });
+  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
+  go(0);
+  app.appendChild(d);
+});
+var tabsEl=document.getElementById("tabs"),tabEls=[];
+M.forEach(function(m,i){var t=document.createElement("button");t.type="button";t.className="tab";t.setAttribute("role","tab");t.style.setProperty("--c",m.c);
+  t.innerHTML='<span class="tn">'+(i+9)+'</span><span class="tx"><span class="tl">'+m.icon+' Bài '+(i+9)+'</span><span class="ts">chưa làm</span></span>';
+  t.onclick=function(){show(i)};tabsEl.appendChild(t);tabEls.push(t)});
+function show(i){M.forEach(function(m,j){document.getElementById(m.id).hidden=j!==i;tabEls[j].setAttribute("aria-selected",j===i)});
+  document.getElementById("hsub").textContent="Khối 3 · IC3 GS6 Spark Level 1 · Chủ đề An toàn bảo mật · Bài "+(i+9)}
+function updateTabs(){M.forEach(function(m,j){tabEls[j].querySelector(".ts").textContent=got[m.id]?"xong ⭐":(m.cnt?"đang làm":"chưa làm")})}
+show(0);
+function render(anim){updateTabs();
+  var n=0;
+  M.forEach(function(m){var on=!!got[m.id];if(on)n++;document.getElementById(m.id).classList.toggle("done",on)});
+  document.querySelectorAll("#stars span").forEach(function(s,i){s.classList.toggle("on",i<n)});
+  document.getElementById("count").textContent=n+" / 4";
+  if(n===4)document.getElementById("msg").textContent="🎉 Chúc mừng! Em đã trở thành thành viên của Biệt đội An toàn mạng!";
+  else if(anim)document.getElementById("msg").textContent="⭐ Em vừa nhận thêm một ngôi sao! Còn "+(4-n)+" bài nữa thôi.";
+}
+render(false);
+</script>
+</body>
+</html>
