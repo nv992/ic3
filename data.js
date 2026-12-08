@@ -23,7 +23,7 @@ window.SITE_DATA = {
                       "nums": "1, 2",
                       "name": "Phần cứng máy tính",
                       "lessonUrl": "flashcard.html?d=splv1_12",
-                      "reviewUrl": "quiz.html?q=splv1_12"
+                      "reviewUrl": "quiz.html?q=splv1_1_2"
                     },
                     {
                       "nums": "3",
@@ -76,25 +76,25 @@ window.SITE_DATA = {
                       "nums": "9",
                       "name": "Bắt nạt trực tuyến và ứng xử có trách nhiệm",
                       "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
-                      "reviewUrl": ""
+                      "reviewUrl": "quiz.html?q=splv1_9"
                     },
                     {
                       "nums": "10",
                       "name": "Mật khẩu và dữ liệu cá nhân",
                       "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
-                      "reviewUrl": ""
+                      "reviewUrl": "quiz.html?q=splv1_10"
                     },
                     {
                       "nums": "11",
                       "name": " Bảo mật máy tính, thiết bị và tài khoản",
                       "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
-                      "reviewUrl": ""
+                      "reviewUrl": "quiz.html?q=splv1_11"
                     },
                     {
                       "nums": "12",
                       "name": "Máy tính và sức khỏe",
                       "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
-                      "reviewUrl": ""
+                      "reviewUrl": "quiz.html?q=splv1_12"
                     }
                   ]
                 }
