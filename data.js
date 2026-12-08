@@ -200,6 +200,12 @@ window.SITE_DATA = {
                       "name": "Dữ liệu, thông tin, kiến thức",
                       "lessonUrl": "https://nv992.github.io/ic3/splv3/splv3_9.html",
                       "reviewUrl": "quiz.html?q=splv3_9"
+                    },
+                    {
+                      "nums": "10 + 11",
+                      "name": "Đánh giá thông tin, quan điểm và thiên kiến",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv3/splv3_1011.html",
+                      "reviewUrl": "quiz.html?q=splv3_1011"
                     }
                   ]
                 }
