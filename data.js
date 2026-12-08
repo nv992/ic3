@@ -17,7 +17,7 @@ window.SITE_DATA = {
               "docUrl": "",
               "topics": [
                 {
-                  "title": "Chủ đề 1: Căn bản về công nghệ",
+                  "title": "Chủ đề: Căn bản về công nghệ",
                   "lessons": [
                     {
                       "nums": "1, 2",
@@ -66,6 +66,35 @@ window.SITE_DATA = {
                       "name": "Mini Game",
                       "lessonUrl": "",
                       "reviewUrl": "https://nv992.github.io/ic3/climbing"
+                    }
+                  ]
+                },
+                {
+                  "title": "Chủ đề: An toàn và bảo mật",
+                  "lessons": [
+                    {
+                      "nums": "9",
+                      "name": "Bắt nạt trực tuyến và ứng xử có trách nhiệm",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv2/splv2_910.html",
+                      "reviewUrl": ""
+                    },
+                    {
+                      "nums": "10",
+                      "name": "Mật khẩu và dữ liệu cá nhân",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
+                      "reviewUrl": ""
+                    },
+                    {
+                      "nums": "11",
+                      "name": " Bảo mật máy tính, thiết bị và tài khoản",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
+                      "reviewUrl": ""
+                    },
+                    {
+                      "nums": "12",
+                      "name": "Máy tính và sức khỏe",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
+                      "reviewUrl": ""
                     }
                   ]
                 }
