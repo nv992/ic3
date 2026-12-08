@@ -75,7 +75,7 @@ window.SITE_DATA = {
                     {
                       "nums": "9",
                       "name": "Bắt nạt trực tuyến và ứng xử có trách nhiệm",
-                      "lessonUrl": "https://nv992.github.io/ic3/splv2/splv2_910.html",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
                       "reviewUrl": ""
                     },
                     {
