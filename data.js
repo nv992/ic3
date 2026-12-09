@@ -50,6 +50,12 @@ window.SITE_DATA = {
                       "reviewUrl": "quiz.html?q=splv1_7"
                     },
                     {
+                      "nums": "**",
+                      "name": "Bài tổng hợp từ Bài 1 đến Bài 7",
+                      "lessonUrl": "",
+                      "reviewUrl": "quiz.html?q=splv1_1234567"
+                    },
+                    {
                       "nums": "8",
                       "name": "Mạng và Internet",
                       "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_8.html",
@@ -133,6 +139,12 @@ window.SITE_DATA = {
                       "name": "Mạng",
                       "lessonUrl": "flashcard.html?d=splv2_7",
                       "reviewUrl": "quiz.html?q=splv2_7"
+                    },
+                    {
+                      "nums": "**",
+                      "name": "Bài tổng hợp từ Bài 1 đến Bài 7",
+                      "lessonUrl": "",
+                      "reviewUrl": "quiz.html?q=splv2_1234567"
                     },
                     {
                       "nums": "8",
