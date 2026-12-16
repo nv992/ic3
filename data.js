@@ -249,6 +249,12 @@ window.SITE_DATA = {
                       "reviewUrl": "quiz.html?q=splv3_1011"
                     },
                     {
+                      "nums": "12 + 13",
+                      "name": "Nguồn thông tin đáng tin cậy",
+                      "lessonUrl": "",
+                      "reviewUrl": "quiz.html?q=splv3_1213"
+                    },
+                    {
                       "nums": "**",
                       "name": "Tổng hợp",
                       "lessonUrl": "",
