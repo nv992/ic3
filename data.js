@@ -251,7 +251,7 @@ window.SITE_DATA = {
                     {
                       "nums": "12 + 13",
                       "name": "Nguồn thông tin đáng tin cậy",
-                      "lessonUrl": "",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv3/splv3_1213.html",
                       "reviewUrl": "quiz.html?q=splv3_1213"
                     },
                     {
