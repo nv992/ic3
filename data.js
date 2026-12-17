@@ -162,6 +162,18 @@ window.SITE_DATA = {
                       "name": "Trình duyệt web",
                       "lessonUrl": "https://nv992.github.io/ic3/splv2/splv2_910.html",
                       "reviewUrl": "quiz.html?q=splv2_910"
+                    },
+                    {
+                      "nums": "11",
+                      "name": "Phân loại nội dung trực tuyến",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv2/splv2_11.html",
+                      "reviewUrl": "quiz.html?q=splv2_11"
+                    },
+                    {
+                      "nums": "**",
+                      "name": "Tổng hợp",
+                      "lessonUrl": "",
+                      "reviewUrl": "quiz.html?q=splv2_91011"
                     }
                   ]
                 }
