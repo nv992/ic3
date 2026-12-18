@@ -85,16 +85,10 @@ window.SITE_DATA = {
                       "reviewUrl": "quiz.html?q=splv1_10"
                     },
                     {
-                      "nums": "11",
-                      "name": " Bảo mật máy tính, thiết bị và tài khoản",
-                      "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
-                      "reviewUrl": "quiz.html?q=splv1_11"
-                    },
-                    {
-                      "nums": "12",
-                      "name": "Máy tính và sức khỏe",
-                      "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
-                      "reviewUrl": "quiz.html?q=splv1_12"
+                      "nums": "*",
+                      "name": "Tổng hợp",
+                      "lessonUrl": "",
+                      "reviewUrl": "quiz.html?q=splv1_910"
                     }
                   ]
                 }
