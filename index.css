@@ -87,6 +87,7 @@ main.wrap{padding:28px 20px 48px}
 .lnum{flex:none;min-width:84px;text-align:center;font-weight:700;font-size:16px;color:var(--cd);background:var(--ct);border-radius:999px;padding:7px 16px}
 .lname{flex:1;min-width:0;font-weight:600;font-size:clamp(16px,2.1vw,19px);line-height:1.35}
 .lbtns{display:flex;gap:10px;flex:none}
+.lbtns:empty{display:none}
 .lb{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:0;border-radius:999px;padding:9px 22px;transition:transform .15s,background .15s,box-shadow .15s}
 a.lb:hover{transform:translateY(-2px)}
 a.lb:active{transform:scale(.97)}
@@ -94,7 +95,6 @@ a.lb:active{transform:scale(.97)}
 a.lb.les:hover{background:#ffe9aa}
 .lb.rev{background:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(79,107,255,.3)}
 a.lb.rev:hover{box-shadow:0 10px 20px rgba(79,107,255,.4)}
-span.lb.off{background:var(--surface);color:#a2aac2;box-shadow:none;cursor:default}
 
 /* ---------- Hỗ trợ học tập ---------- */
 .support{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:22px;align-items:stretch}
