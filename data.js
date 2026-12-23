@@ -76,13 +76,13 @@ window.SITE_DATA = {
                       "nums": "9",
                       "name": "Bắt nạt trực tuyến và ứng xử có trách nhiệm",
                       "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
-                      "reviewUrl": "quiz.html?q=splv1_9"
+                      "reviewUrl": ""
                     },
                     {
                       "nums": "10",
                       "name": "Mật khẩu và dữ liệu cá nhân",
                       "lessonUrl": "https://nv992.github.io/ic3/splv1/splv1_9101112.html",
-                      "reviewUrl": "quiz.html?q=splv1_10"
+                      "reviewUrl": ""
                     },
                     {
                       "nums": "*",
