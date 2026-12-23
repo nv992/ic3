@@ -249,10 +249,16 @@ window.SITE_DATA = {
                       "reviewUrl": "quiz.html?q=splv3_1213"
                     },
                     {
+                      "nums": "14",
+                      "name": "Bảo vệ sở hữu trí tuệ",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv3/splv3_14.html",
+                      "reviewUrl": ""
+                    },
+                    {
                       "nums": "**",
                       "name": "Tổng hợp",
                       "lessonUrl": "",
-                      "reviewUrl": "quiz.html?q=splv3_91011"
+                      "reviewUrl": "quiz.html?q=splv3_91011121314"
                     }
                   ]
                 }
