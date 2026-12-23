@@ -315,6 +315,22 @@ footer{color:var(--muted);font-weight:500}
 .mre:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .mre.ask{background:#fff3d1;color:#7a5200}
 @media(max-width:640px){.mban{flex-wrap:wrap;gap:14px;padding:18px}.mbi{width:56px;font-size:2.5rem}.mbt{flex:1 1 calc(100% - 80px)}.mre{width:100%;align-self:stretch}}
+
+/* ===== Thẻ không lật ===== */
+.mission.flat .face.front,.mission.flat .fl,.mission.flat .sp{display:none}
+.mission.flat .stage{perspective:none}
+.mission.flat .card{transform:none;transition:none}
+.mission.flat .face.back{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;min-height:0}
+.mission.flat .face.back .art{flex:none;margin:0 0 12px}
+.mission.flat .deckbar{flex-wrap:wrap;justify-content:center;gap:8px}
+.mission.flat .cnt{white-space:nowrap;width:100%;text-align:center}
+.mission.flat .nav{width:38px;height:38px;padding:9px;flex:none;background:var(--dk);color:#fff;border-radius:50%}
+.mission.flat .nav:disabled{opacity:.3}
+.mission.flat .deck{gap:4px}
+/* Đúng/Sai, Mạnh/Yếu: 2 cột */
+.pit:has(>.pos.row){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #e7ebf6}
+.pit:has(>.pos.row)>p,.pit>.pos.row{margin:0}
+.pit>.pos.row{flex-wrap:nowrap}
 </style>
 </head>
 <body>
@@ -517,6 +533,7 @@ function buildPrac(m,list,K,onAll){
     for(var k=0;k<N;k++)(function(k){var b=mk("button","ptab"+(k===sel?" cur":"")+(k<f?" done":""),(k<f?"✅ ":k>f?"🔒 ":"🔑 ")+"Câu "+(k+1));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===sel);b.disabled=k>f;b.onclick=function(){sel=k;refresh(false)};tb.appendChild(b)})(k);
     kt.textContent="🔑 "+f+"/"+N;var h="";for(var q=0;q<N;q++)h+="<i class='dt"+(q<f?" on":"")+"'></i>";dt.innerHTML=h;pd.hidden=f<N;
     if(go){var t=f<N?tb:pd;setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"})},60)}}
+  var ni=M.indexOf(m)+1;if(ni<M.length){var nb=mk("button","pbtn","Qua Bài "+(ni+9)+" ➜");nb.type="button";nb.onclick=function(){show(ni);document.getElementById("tabs").scrollIntoView({behavior:"smooth",block:"start"})};pd.appendChild(document.createElement("br"));pd.appendChild(nb)}
   list.forEach(function(it,i){var e=pracSec(it,i,{next:function(){if(i!==f)return;f++;sel=f<N?f:N-1;refresh(true);if(f===N)onAll()}});flow.appendChild(e);els2.push(e)});
   refresh(false);return sec;
 }
@@ -593,17 +610,16 @@ function buildM(m){
   var P=m.id==="m1"?{bg:"#ffe5df",dk:"#c8402a",sh:"#d9553a"}:{bg:"color-mix(in srgb,"+m.c+" 14%,#fff)",dk:"color-mix(in srgb,"+m.c+" 75%,#000)",sh:"color-mix(in srgb,"+m.c+" 75%,#000)"};
   d.style.setProperty("--bg",P.bg);d.style.setProperty("--dk",P.dk);d.style.setProperty("--sh",P.sh);
   var tail=m.id==="m1"?"Xong hết "+K+" thẻ là mở khóa phần chơi game!":"Xong hết "+K+" thẻ là mở khóa phần luyện tập!";
-  d.innerHTML='<div class="mban"><span class="mbi">'+m.icon+'</span><div class="mbt"><small>BÀI '+(parseInt(m.id.slice(1),10)+8)+'</small><h2>'+BAN[m.id].t+'</h2><p>'+BAN[m.id].d+'</p></div><button type="button" class="mre">🔄 Học lại bài này</button></div><div class="body"><div class="eh"><i>📖</i>Em học · Thẻ ghi nhớ</div><p class="es">Lật thẻ, đọc, rồi trả lời đúng câu ⚡ Kiểm tra nhanh ở mặt sau để mở thẻ tiếp theo. '+tail+'</p><div class="deckbar"><span class="cnt"></span><div class="dots"></div></div><div class="deck"><button type="button" class="nav prev" aria-label="Thẻ trước">'+NAVL+'</button><div class="stage"></div><button type="button" class="nav next" aria-label="Thẻ sau">'+NAVR+'</button></div><p class="hint" aria-live="polite"></p>'+(TIPS[m.id]?'<div class="tip"><span class="ti">💡</span><p><b>Nhớ nhé:</b> '+TIPS[m.id]+'</p></div>':'')+'</div>';
+  d.innerHTML='<div class="mban"><span class="mbi">'+m.icon+'</span><div class="mbt"><small>BÀI '+(parseInt(m.id.slice(1),10)+8)+'</small><h2>'+BAN[m.id].t+'</h2><p>'+BAN[m.id].d+'</p></div><button type="button" class="mre">🔄 Học lại bài này</button></div><div class="body"><div class="eh"><i>📖</i>Em học</div><p class="es">Đọc thẻ, bấm ✅ Em đã đọc, trả lời đúng câu ⚡ Kiểm tra nhanh rồi bấm mũi tên ▶ để sang thẻ tiếp theo. '+tail+'</p><div class="deckbar"><span class="cnt"></span><div class="dots"></div></div><div class="deck"><button type="button" class="nav prev" aria-label="Thẻ trước">'+NAVL+'</button><div class="stage"></div><button type="button" class="nav next" aria-label="Thẻ sau">'+NAVR+'</button></div><p class="hint" aria-live="polite"></p>'+(TIPS[m.id]?'<div class="tip"><span class="ti">💡</span><p><b>Nhớ nhé:</b> '+TIPS[m.id]+'</p></div>':'')+'</div>';
   var prac=buildPrac(m,PR[m.id],K,function(){if(!got[m.id]){got[m.id]=1;save();render(true)}});d.appendChild(prac);
   var stage=d.querySelector(".stage"),dots=d.querySelector(".dots"),cnt=d.querySelector(".cnt"),hint=d.querySelector(".hint"),prev=d.querySelector(".prev"),next=d.querySelector(".next");
   var els=[],dotEls=[];
-  function setFlip(i,on){var c=els[i];c.classList.toggle("flipped",on);c.querySelector(".front").inert=on;c.querySelector(".back").inert=!on}
-  function go(i){cur=i;els.forEach(function(c,j){c.classList.toggle("show",j===i);setFlip(j,false)});ui()}
+  function go(i){cur=i;els.forEach(function(c,j){c.classList.toggle("show",j===i)});ui()}
   function ui(){
     cnt.textContent="Thẻ "+(cur+1)+" / "+K;
     dotEls.forEach(function(b,j){var open=j<=unlocked;b.disabled=!open;b.className="dot"+(open?" open":"")+(j===cur?" cur":"");b.textContent=open?j+1:"🔒"});
     prev.disabled=cur===0;next.disabled=cur>=unlocked||cur>=K-1;
-    hint.textContent=!fin[cur]?"🔒 Lật thẻ và trả lời đúng câu hỏi nhanh để mở thẻ tiếp theo!":(cur<K-1?"✅ Giỏi lắm! Bấm ▶ để sang thẻ tiếp theo.":"🎉 Em đã học xong các thẻ! Kéo xuống làm câu hỏi luyện tập nhé.");
+    hint.textContent=!fin[cur]?"🔒 Bấm ✅ Em đã đọc và trả lời đúng câu hỏi nhanh để mở thẻ tiếp theo!":(cur<K-1?"✅ Giỏi lắm! Bấm ▶ để sang thẻ tiếp theo.":"🎉 Em đã học xong các thẻ! Kéo xuống làm câu hỏi luyện tập nhé.");
   }
   function cardDone(i){
     if(fin[i])return;fin[i]=true;
@@ -613,8 +629,8 @@ function buildM(m){
   }
   cards.forEach(function(c,i){
     var el=document.createElement("div");el.className="card";
-    var hd='<div class="ch"><span class="em">'+c.icon+'</span><h3>'+c.title+'</h3></div><div class="cb">'+c.body+'</div>';
-    el.innerHTML='<div class="face front" role="button" tabindex="0" aria-label="Lật thẻ: '+c.title+'"><div class="cv"><span class="em">'+c.icon+'</span><div><h3>'+c.title+'</h3>'+(c.sub?'<p class="sub">'+c.sub+'</p>':'')+'</div></div>'+'<div class="art">'+(c.art||'')+'</div><div class="fl0">👆 Bấm vào thẻ để lật, đọc và làm câu hỏi nhanh</div></div><div class="face back">'+hd+'<div class="rd"><button type="button" class="read">✅ Em đã đọc</button></div><div class="qp"><p class="ql">⚡ KIỂM TRA NHANH</p><div class="qs"></div></div><div class="sp"></div><button type="button" class="fl">👆 Bấm để lật lại</button></div>';
+    var hd='<div class="ch"><span class="em">'+c.icon+'</span><h3>'+c.title+'</h3></div><div class="cb">'+(c.sub?'<p class="sub">'+c.sub+'</p>':'')+(c.art?'<div class="art">'+c.art+'</div>':'')+c.body+'</div>';
+    el.innerHTML='<div class="face back">'+hd+'<div class="rd"><button type="button" class="read">✅ Em đã đọc</button></div><div class="qp"><p class="ql">⚡ KIỂM TRA NHANH</p><div class="qs"></div></div></div>';
     var qs=el.querySelector(".qs"),left=c.qs.length;
     c.qs.forEach(function(it){
       var q=document.createElement("div");q.className="qi";
@@ -630,17 +646,15 @@ function buildM(m){
       });
       qs.appendChild(q);
     });
-    var fr=el.querySelector(".front");
-    fr.onclick=function(){setFlip(i,true)};
-    fr.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setFlip(i,true)}};
     el.querySelector(".read").onclick=function(){el.classList.add("rev")};
-    el.querySelector(".fl").onclick=function(){setFlip(i,false)};
     if(!c.qs.length)fin[i]=true;
     stage.appendChild(el);els.push(el);
     var db=document.createElement("button");db.type="button";db.setAttribute("aria-label","Thẻ "+(i+1));
     db.onclick=function(){go(i)};dots.appendChild(db);dotEls.push(db);
   });
-  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
+  var top=function(){d.querySelector(".deckbar").scrollIntoView({behavior:"smooth",block:"start"})};
+  prev.onclick=function(){go(cur-1);top()};next.onclick=function(){go(cur+1);top()};
+  d.classList.add("flat");
   go(0);
   var re=d.querySelector(".mre"),rt;
   re.onclick=function(){
