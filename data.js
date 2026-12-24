@@ -164,10 +164,16 @@ window.SITE_DATA = {
                       "reviewUrl": "quiz.html?q=splv2_11"
                     },
                     {
+                      "nums": "12 + 13",
+                      "name": "Tìm hiểu URL và xác định nguồn thông tin trực tuyến tin cậy",
+                      "lessonUrl": "https://nv992.github.io/ic3/splv2/splv2_1213.html",
+                      "reviewUrl": "quiz.html?q=splv2_1213"
+                    },
+                    {
                       "nums": "**",
                       "name": "Tổng hợp",
                       "lessonUrl": "",
-                      "reviewUrl": "quiz.html?q=splv2_91011"
+                      "reviewUrl": "quiz.html?q=splv2_910111213"
                     }
                   ]
                 }
