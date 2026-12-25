@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://ldemozqloryuzuxrlzho.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="quiz.css?v=23">
+<link rel="stylesheet" href="quiz.css?v=24">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
@@ -622,4 +622,46 @@ async function save(){
   },true);
 })();
 </script><script>document.addEventListener("contextmenu",e=>e.preventDefault());</script>
+<script>
+// ---------- Tuyết rơi + icon Noel ----------
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return; // máy tắt hiệu ứng chuyển động thì không chạy
+  const ICONS=['🎄','🎁','🔔','⭐','🦌','⛄','🍬','🎅'];
+  const cv=document.createElement('canvas');cv.id='snow';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  const cx=cv.getContext('2d'),rnd=(a,b)=>a+Math.random()*(b-a);
+  let W,H,F=[],last=performance.now();
+  // icon: true = hình Noel, false = bông tuyết
+  const make=(icon,anywhere)=>({icon,x:rnd(0,W),y:anywhere?rnd(0,H):-30,
+    r:icon?rnd(15,22):rnd(2,5.5),v:icon?rnd(25,45):rnd(22,60),
+    sway:rnd(8,28),ph:rnd(0,6.28),a:icon?rnd(.55,.8):rnd(.45,.9),
+    ch:ICONS[Math.floor(Math.random()*ICONS.length)]});
+  function fit(){
+    const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  }
+  fit();addEventListener('resize',fit);
+  const small=W<700;
+  for(let k=0;k<(small?35:70);k++)F.push(make(false,true));   // số bông tuyết
+  for(let k=0;k<(small?5:10);k++)F.push(make(true,true));     // số icon Noel
+  function frame(now){
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    cx.clearRect(0,0,W,H);
+    F.forEach((f,k)=>{
+      f.y+=f.v*dt;f.ph+=dt;
+      if(f.y>H+30||f.x>W+40)f=F[k]=make(f.icon,false);
+      const x=f.x+Math.sin(f.ph)*f.sway;
+      cx.globalAlpha=f.a;
+      if(f.icon){
+        cx.save();cx.translate(x,f.y);cx.rotate(Math.sin(f.ph*.8)*.3);
+        cx.font=f.r+'px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#000';cx.fillText(f.ch,0,0);cx.restore();
+      }else{
+        cx.beginPath();cx.arc(x,f.y,f.r,0,6.29);
+        cx.fillStyle='#dbe7ff';cx.fill();cx.strokeStyle='#9dbbf5';cx.lineWidth=1;cx.stroke();
+      }
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body></html>
