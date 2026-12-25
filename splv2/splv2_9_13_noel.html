@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thắp sáng cây thông</title>
+<meta name="claude:search" content="Trò chơi Noel trả lời 25 câu hỏi tiếng Việt về trình duyệt và trang Web. Mỗi câu đúng thắp sáng một quả châu trên cây thông. Nền đêm xanh có tuyết rơi.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:#10254a;color:#fff;font:500 17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;min-height:100vh}
+main{position:relative;z-index:1;margin:0;padding:10px;display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+@media(max-width:700px){main{grid-template-columns:1fr}#tree{max-width:260px;margin:auto}}
+h1{font-size:24px;margin:0 0 8px;text-align:center}
+.card{background:#fffaf2;color:#1b2340;border-radius:20px;padding:20px;border-top:10px solid #c62835}
+button{font:inherit;cursor:pointer;border:2px solid #d9d2c5;background:#fff;color:#1b2340;border-radius:12px;padding:10px 14px}
+.o{display:block;width:100%;text-align:left;margin:8px 0}
+.on{border-color:#1c6fd1;background:#e3f0ff}
+.ok{border-color:#15803d;background:#d9f5e3}
+.no{border-color:#c62828;background:#fde2e2}
+.go{background:#c62835;border-color:#c62835;color:#fff;font-weight:700;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #e8e0d2}.row>span{overflow-wrap:anywhere}.row>div{display:flex;gap:8px}.row.sel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row.sel>div{flex-direction:column}select{width:100%;font:inherit;padding:10px;border:2px solid #d9d2c5;border-radius:12px;background:#fff;color:#1b2340}small{color:#15803d;font-weight:700}.row button{min-width:90px}
+@media(max-width:420px){.row{gap:8px}.row button{min-width:64px;padding:8px}}
+.pic{display:block;width:100%;max-width:380px;height:auto;margin:0 auto 8px;border-radius:10px}
+svg{width:100%;display:block}
+.tw{animation:tw 1.4s ease-in-out infinite;filter:drop-shadow(0 0 4px #ffe680)}
+@keyframes tw{50%{opacity:.2}}
+#gift{position:fixed;inset:0;z-index:5;background:#0009;display:grid;place-items:center;padding:20px}
+#gift .card{width:min(100%,340px);text-align:center}
+.box{font-size:80px;animation:sh .9s ease-in-out infinite}
+@keyframes sh{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.f{position:fixed;top:-30px;z-index:0;cursor:pointer;user-select:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.f{display:none}.tw,.box{animation:none}}
+</style></head><body>
+<main><div><h1>🎄 Thắp sáng cây thông</h1><div id="tree"></div><p id="score" style="text-align:center"></p></div><div class="card" id="card"></div></main>
+<script>
+const Y=['Có','Không'];
+const D=[
+['Trong các tùy chọn sau, tùy chọn nào là định nghĩa cho hành động "điều hướng trên Internet"?',['Cập nhật những gì đang được hiển thị.','Lưu URL để tham khảo trong tương lai.','Gửi dữ liệu hoặc tập tin từ máy tính của bạn.','Nhấp và xem qua các tài nguyên.'],3],
+['Thao tác nào khi em buộc một trình duyệt truy xuất một trang Web từ máy chủ thay vì tải từ bộ đệm?',['Gửi biểu mẫu (Submitting a form)','Điều hướng (Navigating)','Tải lại (Reloading)','Đánh dấu trang (Bookmarking)'],2],
+['Em nên làm gì nếu trang Web chỉ tải được một nửa?',['Dừng lại, tạm dừng, nói chuyện với người lớn.','Tải lại trang Web.','Khởi động lại máy tính.','Hãy thử lại vào một ngày khác.'],1],
+['Bạn muốn mua một vật phẩm mới cho trò chơi trực tuyến yêu thích của mình và vật phẩm đó sẽ được khuyến mãi trong 5 phút nữa. Bạn đã mở sẵn trang đó ra chờ. Khi hết 5 phút đó, bạn nên làm gì để nhanh chóng hiển thị mức giá mới?',['Tải lại trang','Gửi Email cho công ty bán hàng','In trang đó ra','Đánh dấu trang đó'],0],
+['Posting có nghĩa là gì?',['Những cách chúng ta thể hiện sự tôn trọng và lòng tốt trực tuyến.','Chấp nhận ai đó hoặc điều gì đó ngay cả khi bạn không đồng ý hoặc không hiểu.','Có thể hiểu người khác có thể cảm thấy như thế nào.','Đưa một cái gì đó lên Internet.'],3],
+['Em có thể làm gì để lưu lại trang Web khi muốn quay lại sau?',['Nhờ ai đó gợi nhắc cho bạn.','Nói cho một người bạn biết.','Đánh dấu trang (Bookmark) cho URL đó.','Cố nhớ vào lần đăng nhập tới.'],2],
+['Cách nhanh nhất để quay lại một trang Web sau đó là gì?',['Nói với một người bạn về trang Web bạn tìm thấy.','In toàn bộ trang Web.','Viết URL trên một tờ giấy.','Tạo dấu trang.'],3],
+['Em hãy ghép nối từng thuật ngữ từ danh sách bên phải sang định nghĩa tương ứng bên trái.',['Điều hướng (Navigate)','Biểu mẫu (Form)','Dấu trang (Bookmark)','Tải lại (Reload)'],[['Khám phá để nắm rõ một ứng dụng hoặc trang Web.',0],['Một cửa sổ hoặc màn hình chứa rất nhiều trường hoặc ô trống để nhập dữ liệu.',1],['Lưu địa chỉ một trang Web trong danh sách yêu thích (Favorite).',2],['Cung cấp bản mới nhất của trang Web.',3]],'s'],
+['Em mở trình duyệt Web trên máy tính để hoàn thành một dự án nghiên cứu. Em hãy lựa chọn các hành động đúng để hoàn thành các câu sau.',['điều hướng đến','tải lại','đánh dấu trang'],[['Để bắt đầu tìm kiếm, em phải ____ một trang trên Internet.',0],['Em đang đọc tài liệu nghiên cứu thì trang bị đứng hoàn toàn, nên em phải ____ trang đó.',1],['Em muốn sau này có thể truy cập lại vào trang Web, nên em ____ trang Web.',2]],'s'],
+['Với mỗi câu phát biểu về trình duyệt Web, hãy chọn Đúng hoặc Sai.',['Đúng','Sai'],[['Dấu trang (Bookmark) cho phép người dùng điều hướng lại các trang Web yêu thích của họ.',0],['Chức năng tải lại cho phép người dùng truy cập một trang Web mà họ thường xem.',1],['Tự động điền (Autofill) cho phép trình duyệt tự điền thông tin mà không phải gõ lại.',0]]],
+['Lựa chọn nào KHÔNG phải là thông tin đăng nhập có thể được sử dụng để xác thực người dùng?',['Mật khẩu (Password)','Nhận diện giọng nói (Voice Recognition)','Cookies','Vân tay (Fingerprint)'],2],
+['Giáo viên yêu cầu em tìm hiểu về rừng mưa nhiệt đới và chia sẻ những điều học được với bạn cùng lớp thông qua một bài trình chiếu. Mục đích của bài trình chiếu này là gì?',['Để cung cấp thông tin','Để giao tiếp','Để thuyết phục','Để giải trí'],0],
+['Em hãy cho biết, trang Web cho phép chơi Game trực tuyến miễn phí là loại trang Web gì?',['Thông tin','Giao tiếp','Mạng xã hội','Giải trí'],3],
+['Tùy chọn nào dưới đây là một ví dụ về giải trí?',['Một bảng tính điểm của bạn.','Gửi Email cho giáo viên của bạn.','Một từ điển trực tuyến.','Truyền trực tuyến (Streaming) một chương trình.'],3],
+['Em hãy chọn Có nếu là tùy chọn nhằm mục đích giải trí hoặc chọn Không nếu không phải.',Y,[['Sách điện tử',0],['Hướng dẫn sử dụng',1],['Meme',0],['Lời chứng thực (Testimonial)',1]]],
+['Em hãy ghép nối từng ví dụ về nội dung trực tuyến ở bên phải với mục đích tương ứng ở bên trái.',['Phần mềm/ứng dụng nhắn tin tức thời (Instant Message)','Trò chơi trực tuyến','Trang hướng dẫn'],[['Giao tiếp',0],['Giải trí',1],['Cung cấp thông tin',2]],'s'],
+['Em hãy ghép nối từng hoạt động trực tuyến ở bên phải với mục đích tương ứng ở bên trái.',['Gửi Email cho giáo viên của em về bài tập bị thiếu.','Xem đoạn Video hài hước về một chú chó đi xe máy.','Dùng Google Scholar để tìm kiếm một chủ đề cho bài tập.'],[['Giao tiếp',0],['Giải trí',1],['Thông tin',2]],'s'],
+['Với mỗi câu phát biểu, em hãy chọn Đúng hoặc Sai.',['Đúng','Sai'],[['Mục đích của Video hài hước là để cung cấp thông tin.',1],['Mục đích của việc gửi Email là để giao tiếp.',0],['Mục đích của các bài báo tin tức trên mạng là để giải trí.',1]]],
+['Em hãy cho biết, điều nào sau đây là sự khác biệt giữa Wiki và Forum?',['Wiki cho phép em nói về một chủ đề cụ thể trong khi Forum thì không.','Wiki là một phần của trang Web, trong khi Forum tạo nên toàn bộ trang Web.','Forum cho phép em nói về một chủ đề cụ thể trong khi Wiki thì không.','Forum là một phần của trang Web, trong khi Wiki tạo nên toàn bộ trang Web.'],3],
+['Địa chỉ của một trang Web được gọi là gì?',['URL','Tiêu đề trang (Page Title)','Tác giả (Author)','Nhà xuất bản (Publisher)'],0],
+['Khi bắt đầu làm dự án nghiên cứu, giáo viên gửi cho em https://www.natgeokids.com để sử dụng. Em hãy cho biết, em đã được nhận gì từ giáo viên?',['Một tác giả','Tiêu đề một trang','Mã nguồn','Một URL'],3],
+['Khi bắt đầu làm dự án nghiên cứu, giáo viên đưa cho em http://orchestramusic.org để sử dụng. Thứ mà giáo viên đưa cho em là gì?',['Tiêu đề một trang','Mã nguồn','Một tác giả','Một URL'],3],
+['Khi nghiên cứu để làm bài tập, em tìm thấy một trang Web có thông tin liên quan mà em muốn dùng. Giáo viên yêu cầu em đính kèm URL đó vào bài nộp. Tùy chọn nào bên dưới là ví dụ về một URL?',['www.natgeokids','NatgeoKids.com','http://www.natgeokids.com/visit-the-mountains','com.NatgeoKids.www'],2],
+['Khi nghiên cứu để làm bài tập, em tìm thấy một trang web có thông tin liên quan mà em muốn dùng. Giáo viên yêu cầu em đính kèm URL đó vào bài nộp. Câu nào bên dưới là ví dụ về một URL?',['http://www.coolplaces.com/visit-the-pyramids','CoolPlaces.com','www.coolplaces','com.CoolPlaces.www'],0],
+['Em đang đọc một bài viết trên trang Web. Bên dưới bài viết đó có nhiều đường liên kết cung cấp thêm thông tin ngoài. Em nên nhấp vào liên kết nào để tìm hiểu về người viết bài báo?',['Phiên bản di động (Mobile Version)','Tác giả (Author)','Điều khoản sử dụng (Terms of Use)','Chính sách quyền riêng tư (Privacy Policy)'],1]
+];
+const $=s=>document.querySelector(s),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let Q,n,R,streak,gifts;
+const G=['Dây kim tuyến vàng','Đèn nhấp nháy','Ngôi sao rực rỡ','Kẹo gậy và nơ đỏ','Người tuyết và quà dưới gốc'];
+const em=(x,y,s,c)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${c}</text>`;
+function tree(){
+  const has=i=>gifts>i,C=[['#fff3b0','#f2a900'],['#ffb3b8','#d1162e'],['#c4ecff','#1677c9']];
+  let s='<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fbf7f"/><stop offset="1" stop-color="#0b4f3a"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>';
+  C.forEach((c,i)=>s+=`<radialGradient id="b${i}" cx=".35" cy=".3"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient>`);
+  s+='</defs><ellipse cx="150" cy="200" rx="150" ry="190" fill="url(#halo)"/><ellipse cx="150" cy="348" rx="135" ry="14" fill="#e8f3ff"/><path d="M135 300h30l5 46h-40z" fill="#7a4a2b"/>';
+  [[170,325,138],[100,232,105],[42,158,70]].forEach(([t,y,w])=>{
+    let d=`M150 ${t}Q${150+w*.35} ${y-45} ${150+w} ${y}`;
+    for(let k=1;k<=6;k++){const x=150+w-k*w/3;d+=`Q${x+w/6} ${y-22} ${x} ${y}`}
+    s+=`<path d="${d}Q${150-w*.35} ${y-45} 150 ${t}Z" fill="url(#leaf)" stroke="#8be0b0" stroke-opacity=".45" stroke-width="1.5"/>`;
+  });
+  if(has(0))['M122 112Q150 140 190 126','M90 180Q150 225 222 188','M60 270Q150 325 250 262'].forEach(d=>s+=`<path d="${d}" fill="none" stroke="#ffd766" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 7"/><path d="${d}" fill="none" stroke="#fff2bd" stroke-width="1.5"/>`);
+  let k=0;
+  [2,3,4,5,5,6].forEach((c,r)=>{for(let j=0;j<c;j++,k++){
+    const d=j-(c-1)/2,x=150+d*25,y=92+r*40+9*(1-(d/(c/2))**2),on=R[k]===true;
+    s+=`<g ${on?'style="filter:drop-shadow(0 0 5px #ffe680)"':''}><rect x="${x-3}" y="${y-13}" width="6" height="5" fill="#d9b45a"/><circle cx="${x}" cy="${y}" r="9.5" fill="${on?`url(#b${k%3})`:R[k]===false?'#5d6b77':'#ffffff30'}" stroke="#ffffff80"/></g>`;
+  }});
+  if(has(1))[[140,75],[163,108],[108,143],[186,150],[128,192],[178,197],[82,218],[219,222],[100,262],[205,268],[52,312],[150,318],[248,310]].forEach(([x,y],i)=>s+=`<circle class="tw" style="animation-delay:-${i*.37}s" cx="${x}" cy="${y}" r="3.5" fill="#fffbe0"/>`);
+  if(has(3))s+=[[95,305],[205,210]].map(([x,y])=>`<path d="M${x} ${y+22}v-22a7 7 0 0 1 14 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M${x} ${y+22}v-22a7 7 0 0 1 14 0" fill="none" stroke="#e02639" stroke-width="5" stroke-dasharray="5 5"/>`).join('');
+  if(has(3))s+=[[150,70],[98,208],[202,170],[150,238],[80,292],[222,315]].map(([x,y])=>em(x,y,22,'🎀')).join('');
+  s+=has(2)?`<circle cx="150" cy="42" r="34" fill="url(#halo)"/><circle cx="150" cy="42" r="24" fill="url(#halo)"/><g style="filter:drop-shadow(0 0 10px #ffe36b)">${em(150,57,46,'🌟')}</g>`:em(150,52,28,'⭐');
+  if(has(4))s+=em(40,350,46,'⛄')+em(105,352,30,'🎁')+em(200,354,38,'🎁')+em(255,350,30,'🧸');
+  $('#tree').innerHTML=`<svg viewBox="0 0 300 366" role="img" aria-label="Cây thông Noel">${s}</svg>`;
+  $('#score').innerHTML=`<b style="font-size:26px;color:#ffd766">⭐ Điểm: ${Math.round(R.filter(Boolean).length/D.length*1000)}/1000</b><br>Đã thắp sáng ${R.filter(Boolean).length}/${D.length} quả châu<br>🔥 Đúng liên tiếp: ${streak}/5 · 🎁 Phụ kiện: ${gifts}/5`;
+}
+function gift(){
+  const m=document.createElement('div');m.id='gift';
+  m.innerHTML='<div class="card" role="dialog" aria-modal="true"><p><b>Đúng 5 câu liên tiếp!</b></p><div class="box">🎁</div><button class="go">Mở quà</button></div>';
+  document.body.appendChild(m);
+  const btn=m.querySelector('button');btn.focus();
+  btn.onclick=()=>{
+    gifts++;tree();
+    m.querySelector('.box').textContent='✨';
+    m.querySelector('p').innerHTML=`Em nhận được: <b>${G[gifts-1]}</b>`;
+    btn.textContent='Trang trí lên cây';btn.onclick=()=>{m.remove();$('#ok').focus()};
+  };
+}
+function start(){Q=mix(D);n=0;R=[];streak=0;gifts=0;show()}
+function show(){
+  tree();
+  const [t,o,a,pic]=Q[n],tf=Array.isArray(a)&&Array.isArray(a[0]),multi=!tf&&Array.isArray(a);
+  const btn=k=>`<button data-k="${k}">${o[k]}</button>`;
+  const sel=pic==='s',ord=mix(o.map((_,k)=>k));
+  const body=sel?a.map(p=>`<div class="row sel"><span>${p[0]}</span><div><select aria-label="Chọn đáp án"><option value="">-- Chọn --</option>${ord.map(k=>`<option value="${k}">${o[k]}</option>`).join('')}</select></div></div>`).join(''):tf?(typeof pic==='string'?pic:'')+a.map(p=>`<div class="row"><span>${p[0]}</span><div>${btn(0)}${btn(1)}</div></div>`).join('')
+    :mix(o.map((_,k)=>k)).map(k=>`<button class="o" data-k="${k}">${o[k]}</button>`).join('');
+  $('#card').innerHTML=`<b>🎁 Câu ${n+1}/${Q.length}</b><p>${t}</p>${body}<button class="go" id="ok">Kiểm tra</button><p id="msg" aria-live="polite"></p>`;
+  const groups=tf?[...document.querySelectorAll('.row')]:[$('#card')];
+  let done=false;
+  groups.forEach(g=>g.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    if(done)return;
+    if(!multi)g.querySelectorAll('[data-k]').forEach(x=>x.classList.remove('on'));
+    b.classList.toggle('on');
+  }));
+  $('#ok').onclick=()=>{
+    if(done){n++;return n<Q.length?show():end()}
+    const picks=groups.map(g=>sel?[...g.querySelectorAll('select')].filter(x=>x.value!=='').map(x=>+x.value):[...g.querySelectorAll('.on')].map(x=>+x.dataset.k));
+    if(multi?picks[0].length!==a.length:picks.some(p=>!p.length)){$('#msg').textContent=multi?`Em hãy chọn đủ ${a.length} đáp án nhé.`:'Em hãy chọn đáp án cho mọi câu nhé.';return}
+    let good=true;
+    groups.forEach((g,i)=>{
+      const right=tf?[a[i][1]]:[].concat(a);
+      if(picks[i].length!==right.length||!right.every(x=>picks[i].includes(x)))good=false;
+      if(sel){const s=g.querySelector('select'),y=picks[i][0]===right[0];s.disabled=true;s.classList.add(y?'ok':'no');if(!y)s.insertAdjacentHTML('afterend',`<small>✓ ${o[right[0]]}</small>`)}
+      g.querySelectorAll('[data-k]').forEach(b=>{const k=+b.dataset.k;if(right.includes(k))b.classList.add('ok');else if(b.classList.contains('on'))b.classList.add('no')});
+    });
+    done=true;R[n]=good;
+    streak=good?streak+1:0;const won=streak===5;if(won)streak=0;
+    tree();if(won)gift();
+    $('#msg').textContent=good?'🎅 Ho ho ho! Đúng rồi!':sel?'❄️ Chưa đúng. Đáp án đúng có dấu ✓.':'❄️ Chưa đúng. Đáp án đúng được tô màu xanh lá.';
+    $('#ok').textContent=n+1<Q.length?'Câu tiếp theo':'Xem kết quả';
+  };
+}
+function end(){
+  const s=R.filter(Boolean).length;
+  $('#card').innerHTML=`<h2>🎄 Giáng sinh vui vẻ!</h2><p style="font-size:56px;font-weight:700;color:#c62835;margin:0">${Math.round(s/Q.length*1000)}<small style="font-size:22px;color:#6b7491">/1000</small></p><p>Em trả lời đúng <b>${s}/${Q.length}</b> câu.</p><p>${s===Q.length?'Cả cây thông đã sáng rực!':'Chơi lại để thắp sáng cả cây thông nhé.'}</p><button class="go" onclick="start()">Chơi lại</button>`;
+}
+for(let k=0;k<28;k++){
+  const f=document.createElement('span');f.className='f';f.textContent='❄';
+  f.style.cssText=`left:${Math.random()*98}%;font-size:${12+Math.random()*18}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;
+  f.onpointerdown=()=>{f.textContent='✨';setTimeout(()=>f.textContent='❄',600)};
+  document.body.appendChild(f);
+}
+start();
+</script></body></html>
