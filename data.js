@@ -94,7 +94,7 @@ window.SITE_DATA = {
                       "nums": "*",
                       "name": "Tổng hợp",
                       "lessonUrl": "",
-                      "reviewUrl": "https://nv992.github.io/ic3/splv2/splv1_91011_noel.html"
+                      "reviewUrl": "https://nv992.github.io/ic3/splv1/splv1_91011_noel.html"
                     }
                   ]
                 }
@@ -179,7 +179,7 @@ window.SITE_DATA = {
                       "nums": "**",
                       "name": "Tổng hợp",
                       "lessonUrl": "",
-                      "reviewUrl": "https://nv992.github.io/ic3/splv1/splv2_913_noel.html"
+                      "reviewUrl": "https://nv992.github.io/ic3/splv2/splv2_913_noel.html"
                     }
                   ]
                 }
