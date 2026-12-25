@@ -179,7 +179,7 @@ window.SITE_DATA = {
                       "nums": "**",
                       "name": "Tổng hợp",
                       "lessonUrl": "",
-                      "reviewUrl": "https://nv992.github.io/ic3/splv2/splv2_913_noel.html"
+                      "reviewUrl": "https://nv992.github.io/ic3/splv2/splv2_9_13_noel.html"
                     }
                   ]
                 }
