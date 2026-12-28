@@ -42,7 +42,7 @@ main.wrap{padding:28px 20px 48px}
 .prog{margin-bottom:40px}
 
 /* ---------- Màu theo level ---------- */
-.level,.banner,.rcard,.lrows{--c:#6aa9ff;--cd:#1f5fb8;--ct:#e3efff}
+.level,.banner,.rcard,.lrows,.topic{--c:#6aa9ff;--cd:#1f5fb8;--ct:#e3efff}
 .yellow{--c:#ffcf4d;--cd:#946200;--ct:#fff3d1}
 .orange{--c:#ffa24d;--cd:#a85200;--ct:#ffe8d2}
 .red{--c:#ff7b6b;--cd:#b3281a;--ct:#ffe3df}
@@ -87,14 +87,50 @@ main.wrap{padding:28px 20px 48px}
 .lnum{flex:none;min-width:84px;text-align:center;font-weight:700;font-size:16px;color:var(--cd);background:var(--ct);border-radius:999px;padding:7px 16px}
 .lname{flex:1;min-width:0;font-weight:600;font-size:clamp(16px,2.1vw,19px);line-height:1.35}
 .lbtns{display:flex;gap:10px;flex:none}
-.lbtns:empty{display:none}
 .lb{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border:0;border-radius:999px;padding:9px 22px;transition:transform .15s,background .15s,box-shadow .15s}
 a.lb:hover{transform:translateY(-2px)}
 a.lb:active{transform:scale(.97)}
-.lb.les{background:#fff3d1;color:#7a5200}
-a.lb.les:hover{background:#ffe9aa}
+.lb.les{background:#fff;color:var(--cd);box-shadow:inset 0 0 0 2px var(--c)}
+a.lb.les:hover{background:var(--ct)}
 .lb.rev{background:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(79,107,255,.3)}
 a.lb.rev:hover{box-shadow:0 10px 20px rgba(79,107,255,.4)}
+span.lb.off{background:var(--surface);color:#a2aac2;box-shadow:none;cursor:default}
+
+
+/* ---------- Trang danh sách bài: làm đẹp ---------- */
+.banner{position:relative;overflow:hidden}
+.banner::before,.banner::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.3);pointer-events:none}
+.banner::before{width:190px;height:190px;right:-50px;top:-80px}
+.banner::after{width:120px;height:120px;right:130px;bottom:-70px;background:rgba(255,255,255,.22)}
+.banner .bmain{position:relative;z-index:1}
+.banner .btx{min-width:0}
+.banner .bsub{display:inline-block;margin:8px 0 0;font-weight:700;font-size:14.5px;color:var(--cd);background:rgba(255,255,255,.75);border-radius:999px;padding:3px 14px}
+.topic h2{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.topic h2 .tbar{flex:none;width:6px;height:26px;border-radius:6px;background:linear-gradient(180deg,var(--c),var(--cd))}
+.topic h2 .tt{min-width:0}
+.topic h2 small{flex:none;font-size:13px;font-weight:700;color:var(--cd);background:var(--ct);border-radius:999px;padding:2px 12px}
+.lrow{position:relative;overflow:hidden;animation:rin .4s ease both;animation-delay:calc(var(--i,0)*45ms)}
+.lrow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.lnum{flex:none;margin-left:4px;min-width:68px;height:44px;display:grid;place-items:center;padding:0 16px;border-radius:999px;white-space:nowrap;font-size:15.5px;background:var(--ct);color:var(--cd)}
+.lnum:empty{display:none}
+.lb.rev{background:var(--cd);box-shadow:0 6px 14px rgba(27,35,64,.2)}
+a.lb.rev:hover{filter:brightness(1.12);box-shadow:0 10px 20px rgba(27,35,64,.25)}
+.lb.les::before{content:"📖";margin-right:7px}
+.lb.rev::after{content:"→";margin-left:8px;transition:transform .15s}
+a.lb.rev:hover::after{transform:translateX(3px)}
+@keyframes rin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- Thanh tra cứu ---------- */
+.lookup{position:relative;display:flex;align-items:center;gap:16px;width:100%;margin:0 0 40px;padding:14px 16px 14px 14px;text-decoration:none;background:#fff;border-radius:999px;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.lookup::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff3d1,rgba(255,243,209,0) 55%);pointer-events:none}
+.lookup:hover{transform:translateY(-4px);box-shadow:var(--shadow-up)}
+.lookup:active{transform:translateY(-1px)}
+.lookup>*{position:relative}
+.lk-ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffd66b,#ffb347);font-size:25px;line-height:1;box-shadow:0 6px 14px rgba(255,179,71,.4);transition:transform .25s}
+.lookup:hover .lk-ico{transform:rotate(-12deg) scale(1.08)}
+.lk-text{flex:1;min-width:0;font-weight:700;font-size:clamp(16px,2.4vw,20px);line-height:1.3;color:var(--ink)}
+.lookup:hover .go{background:var(--primary);color:#fff}
+.lookup:hover .go i{transform:translateX(4px)}
 
 /* ---------- Hỗ trợ học tập ---------- */
 .support{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:22px;align-items:stretch}
@@ -120,11 +156,20 @@ a.k12[href]:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(91,108,
 .empty{padding:44px 20px;text-align:center;color:var(--muted);font-weight:600;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
 
 /* ---------- Responsive ---------- */
+
+/* Thẻ level có nhiều nút (Bài học / K12 / Ôn luyện) */
+.level.multi .cbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cbtn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;text-decoration:none;background:var(--primary-soft);color:var(--blue);border-radius:999px;padding:9px 18px;transition:transform .15s,background .15s,color .15s}
+.cbtn:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.cbtn:active{transform:scale(.97)}
 @media(max-width:700px){
   body{font-size:15.5px}
   .wrap{padding:0 14px}
   main.wrap{padding:18px 14px 36px}
   .topbar .wrap{height:58px}
+  .lookup{gap:12px;padding:10px 12px 10px 10px;margin-bottom:28px}
+  .lk-ico{width:44px;height:44px;font-size:22px}
+  .lookup .go{padding:7px 14px;font-size:14px}
   .support{grid-template-columns:1fr}
   .k12{min-height:170px}
   .levels{grid-template-columns:1fr;gap:16px}
@@ -147,3 +192,78 @@ a.k12[href]:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(91,108,
   .tab{flex:1;padding:8px 12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media(max-width:700px){.level.multi .cbtns{justify-content:flex-start;gap:6px}.cbtn{padding:7px 14px;font-size:14px}}
+
+@media(max-width:700px){
+  .banner::before{width:130px;height:130px;right:-40px;top:-60px}
+  .banner::after{display:none}
+  .banner .bmain{gap:14px}
+  .lnum{height:38px;min-width:40px;padding:0 14px;font-size:14.5px;margin-left:2px}
+  .lname{flex:1 1 0;min-width:120px}
+  .topic h2{gap:10px}
+}
+
+
+/* ---------- Banner kiểu "Ôn luyện" (dùng cho trang danh sách bài học) ---------- */
+.hero-ol{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;padding:30px 32px;margin-bottom:38px;border-radius:30px;color:#fff;
+  background:linear-gradient(120deg,var(--cd) 0%,color-mix(in srgb,var(--cd) 45%,var(--c)) 55%,var(--c) 100%);box-shadow:0 18px 40px color-mix(in srgb,var(--cd) 32%,transparent)}
+.hero-ol::before,.hero-ol::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero-ol::before{width:260px;height:260px;right:-60px;top:-110px;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.5),rgba(255,255,255,.14))}
+.hero-ol::after{width:130px;height:130px;right:150px;bottom:-70px;background:rgba(255,255,255,.16)}
+.hero-ol .dots{position:absolute;left:46%;top:18px;width:90px;height:60px;opacity:.35;pointer-events:none;background-image:radial-gradient(#fff 2px,transparent 2.5px);background-size:15px 15px}
+.hero-ol .hico{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:28px;background:#fff;font-size:48px;box-shadow:0 12px 28px rgba(15,25,90,.25);transform:rotate(-6deg)}
+.hero-ol .htxt{position:relative;z-index:1;min-width:0}
+.hero-ol .hkick{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.8px;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--cd);border-radius:999px;padding:4px 14px;margin-bottom:8px}
+.hero-ol h1{margin:0;font-size:clamp(26px,4.6vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.3px;text-shadow:0 2px 10px rgba(10,20,80,.25)}
+.hero-ol p{margin:8px 0 0;font-weight:500;font-size:16px;opacity:.92}
+@media(max-width:700px){
+  .hero-ol{padding:22px 20px;gap:16px;border-radius:26px}
+  .hero-ol .hico{width:70px;height:70px;font-size:36px;border-radius:22px}
+  .hero-ol::before{width:200px;height:200px;right:-70px;top:-100px}
+  .hero-ol .dots{display:none}
+}
+
+/* ========== Tết hiện đại: vàng mai, nâu, nền kem (không dùng đỏ) ========== */
+:root{--ink:#24201a;--muted:#706a60;--surface:#f8f4ec;--surface2:#f0e9dc;--primary:#8a5300;--primary2:#8a5300;--primary-soft:#ffefb8;--blue:#754600;--line:#e9e4da;--radius:18px;--shadow:0 1px 2px rgba(36,32,26,.05),0 12px 32px rgba(36,32,26,.05);--shadow-up:0 14px 32px rgba(36,32,26,.11)}
+body{background:linear-gradient(180deg,#fff3c9,#faf8f3 420px) no-repeat,#faf8f3}
+:focus-visible{outline-color:#8a5300}
+.red{--c:#ffb067;--cd:#8f4a00;--ct:#ffead6}
+.topbar{background:rgba(255,253,247,.85);box-shadow:none;border-bottom:1px solid var(--line)}
+#siteIcon{background:#ffefb8;box-shadow:none;border-radius:12px}
+.hero{flex-direction:column;text-align:center;margin-top:8px}
+.hero h1 mark{background:linear-gradient(transparent 64%,#ffd54a 64%)}
+.level,.lrow,.lookup,.guide,.empty{border:1px solid var(--line);box-shadow:var(--shadow)}
+.tab[aria-pressed="true"]{background:#ffc928;color:#3d2600;box-shadow:none}
+.go,.cbtn{border-radius:12px}
+.level:hover .go,.lookup:hover .go,.cbtn:hover{background:#ffc928;color:#3d2600}
+.lk-ico{box-shadow:none}
+.lb{border-radius:12px}
+.lb.rev,a.lb.rev:hover{background:#ffc928;color:#3d2600;box-shadow:none}
+.k12{background:#ffd54a;color:#3d2600;box-shadow:var(--shadow)}
+a.k12[href]:hover{box-shadow:var(--shadow-up)}
+.guide li::before{background:#ffefb8;color:#754600}
+.hero-ol{color:var(--ink);background:var(--ct);box-shadow:none;border:1px solid var(--line);border-radius:24px}
+.hero-ol h1{text-shadow:none}
+.hero-ol .hico{box-shadow:var(--shadow)}
+#tet{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+@media print{#tet{display:none}}
+
+/* ---------- Hài hòa màu: một tông ấm vàng mai, mơ, đào ---------- */
+.levels .level:nth-child(3n+1){--c:#ffe28a;--ct:#fff6d6}
+.levels .level:nth-child(3n+2){--c:#ffd0a1;--ct:#ffefdf}
+.levels .level:nth-child(3n){--c:#ffcbd8;--ct:#ffeef2}
+.level .top{background:linear-gradient(180deg,var(--c),var(--ct));padding:22px 16px}
+.level .top::before,.level .top::after{display:none}
+.level .ico,.k12 .ico{box-shadow:0 4px 12px rgba(117,70,0,.12)}
+.topic,.lrows,.hero-ol{--c:#ffc928;--cd:#754600;--ct:#fff0c2}
+.cbtn,.go{background:#fff6d6}
+.lookup::before{display:none}
+.lk-ico{background:#ffefb8}
+.k12{background:linear-gradient(180deg,#fff0b8,#fffaf0);border:1px solid var(--line)}
+.k12 .go{background:#ffc928;color:#3d2600}
+
+/* ---------- Màu riêng từng level: 1 vàng, 2 cam (teal), 3 hồng (blue) ---------- */
+.hero-ol.teal,.topic.teal,.lrows.teal{--c:#ffb267;--ct:#ffe6cc;--cd:#8f4500}
+.hero-ol.blue,.topic.blue,.lrows.blue{--c:#ffa9c6;--ct:#ffe3ec;--cd:#94305a}
+.lrows .lb.rev,.lrows a.lb.rev:hover{background:var(--c);color:#2b1a00}

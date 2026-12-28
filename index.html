@@ -7,14 +7,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="index.css?v=2">
+<link rel="stylesheet" href="index.css?v=13">
+<style>
+/* bấm vào đâu trên thẻ level cũng mở Bài học, trừ các nút */
+.level.multi{position:relative;cursor:pointer}
+.cardlink{color:inherit;text-decoration:none}
+.foot{text-align:center;color:var(--muted);font-size:14.5px;font-weight:500;padding:20px 0 8px;line-height:1.7}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap"><a href="#/"><span id="siteIcon"></span><span id="siteTitle"></span></a></div></div>
 <main class="wrap" id="app"><div class="empty">Đang tải…</div></main>
+<footer class="wrap foot" id="foot"></footer>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>/^(https?:\/\/|quiz\.html\?|flashcard\.html\?)/i.test(u||'')?u:'';
+const safeUrl=u=>{u=String(u||'').replace(/^(\.\/)?splv(\d+)\/onluyen\.html/i,'splv$2_onluyen.html');return /^(https?:\/\/|quiz\.html\?|flashcard\.html\?|splv\d+_onluyen\.html|splv\d+\/[\w.-]+\.html)/i.test(u)?u:''};
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 let D,cur=0;
 
@@ -33,12 +40,24 @@ function render(){
   progs.forEach((p,i)=>{
     h+=`<section class="prog"><div class="sec-head"><h2><span class="sico">${esc(p.icon)}</span>${esc(p.title)}</h2></div><div class="levels">`;
     h+=(p.levels||[]).map((l,li)=>{
-      return `<a class="level ${esc(l.color)}" href="#/${cur}/${i}/${li}">
+      const bs=cardBtns(l,`#/${cur}/${i}/${li}`);
+      if(bs.length) return `<div class="level multi ${esc(l.color)}">
         <div class="top"><div class="ico">${esc(l.icon)}</div></div>
-        <div class="body"><h3>${esc(l.name)}</h3><span class="go">Bấm để mở <i>→</i></span></div></a>`;
+        <div class="body"><h3><a class="cardlink" href="#/${cur}/${i}/${li}">${esc(l.name)}</a></h3><div class="cbtns">${bs.map(x=>`<a class="cbtn" href="${esc(x.href)}"${x.ext?' target="_blank" rel="noopener noreferrer"':''}>${esc(x.label)}</a>`).join('')}</div></div></div>`;
+      const c=cardOf(l,`#/${cur}/${i}/${li}`);
+      return `<a class="level ${esc(l.color)}" href="${esc(c.href)}"${c.ext?' target="_blank" rel="noopener noreferrer"':''}>
+        <div class="top"><div class="ico">${esc(l.icon)}</div></div>
+        <div class="body"><h3>${esc(l.name)}</h3><span class="go">${esc(c.label)} <i>→</i></span></div></a>`;
     }).join('')+`</div></section>`;
   });
   if(!progs.length&&groups.length) h+=`<div class="empty">Chưa có chương trình nào.</div>`;
+
+  // ---- Thanh tra cứu (phía trên Web hỗ trợ học tập) ----
+  const lk=D.lookup||{}, lkUrl=safeUrl(lk.url);
+  if(lkUrl){
+    h+=`<a class="lookup" href="${esc(lkUrl)}"${/^https?:/i.test(lkUrl)?' target="_blank" rel="noopener noreferrer"':''}>
+      <span class="lk-ico">${esc(lk.icon||'🔎')}</span><span class="lk-text">${esc(lk.text||'Tra cứu bài tập bổ sung')}</span><span class="go">Tra cứu <i>→</i></span></a>`;
+  }
 
   // ---- Web hỗ trợ học tập (K12 Online) ----
   const sp=D.support;
@@ -64,23 +83,42 @@ function render(){
     else{const r=document.createRange();r.selectNodeContents(document.getElementById('pwText'));const se=getSelection();se.removeAllRanges();se.addRange(r);try{document.execCommand('copy')}catch(e){}done()}
   };
 
+  document.querySelectorAll('.level.multi').forEach(c=>c.onclick=e=>{if(!e.target.closest('a'))location.hash=c.querySelector('.cardlink').hash});
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.g;render()});
 }
 
 // Dữ liệu cũ (reviews) vẫn đọc được: chuyển thành 1 chủ đề không tên
 const legacy=l=>(l.reviews&&l.reviews.length)?[{title:'',lessons:l.reviews.map((r,n)=>({nums:String(n+1),name:r.name,lessonUrl:'',reviewUrl:r.url}))}]:[];
 const btn=(u,cls,label,back)=>{u=safeUrl(u);if(u&&back&&/^quiz\.html\?/i.test(u))u+='&b='+back;return u?`<a class="lb ${cls}" href="${esc(u)}"${/^https?:/i.test(u)?' target="_blank" rel="noopener"':''}>${label}</a>`:''};   // không có link thì ẩn nút
+// Nút phụ trên trang level: đọc từ l.links ([{label,icon,url}])
+const extraLinks=l=>(l.links||[]).filter(x=>x&&safeUrl(x.url));
+// Nút trên thẻ level: đọc từ l.cardButtons ([{label,url}]); url có thể là #/..., trang nội bộ hoặc https://...
+// Nếu data.js không khai báo thì Level 1, 2, 3 tự có 2 nút: Bài học và Ôn luyện
+const cardBtns=(l,href)=>{
+  let list=l.cardButtons||[];
+  const m=((l.name||'')+' '+(l.reviewTitle||'')).match(/level\s*([123])\b/i);
+  if(!list.length&&m) list=[{label:'Bài học',url:href},{label:'Ôn luyện',url:safeUrl(l.cardUrl)||`splv${m[1]}_onluyen.html`}];
+  return list.map(x=>{const u=String((x&&x.url)||'');const ok=/^#\//.test(u)?u:safeUrl(u);return ok?{label:x.label||'Mở',href:ok,ext:/^https?:/i.test(ok)}:null}).filter(Boolean);
+};
+// Thẻ level: mặc định mở trang danh sách bài; nếu có l.cardUrl (hoặc là Level 3) thì mở thẳng link đó với nhãn l.cardLabel
+const cardOf=(l,href)=>{
+  let url=safeUrl(l.cardUrl), label=l.cardLabel;
+  if(!url&&/level\s*3\b/i.test((l.name||'')+' '+(l.reviewTitle||''))){url='splv3_onluyen.html';label=label||'Ôn luyện'}
+  return url?{href:url,label:label||'Bấm để mở',ext:/^https?:/i.test(url)}:{href,label:'Bấm để mở',ext:false};
+};
 function renderReview(gi,pi,li){
   const l=(((D.groups[gi]||{}).programs||[])[pi]||{}).levels?.[li];
   if(!l){location.hash='#/';return}
   const topics=l.topics||legacy(l),doc=safeUrl(l.docUrl),col=esc(l.color||'blue');
-  const rows=t=>(t.lessons||[]).map(s=>`<div class="lrow"><span class="lnum">${esc(s.nums)}</span><span class="lname">${esc(s.name)}</span><div class="lbtns">${btn(s.lessonUrl,'les','Bài học')}${btn(s.reviewUrl,'rev','Ôn tập',gi+'/'+pi+'/'+li)}</div></div>`).join('')||'<div class="empty">Chưa có bài nào.</div>';
-  document.getElementById('app').innerHTML=`<div class="navrow"><a class="back" href="#/">← Quay lại</a>${doc?`<a class="back" href="${esc(doc)}" target="_blank" rel="noopener">📄 Tài liệu</a>`:''}</div>
-    <div class="banner ${col}"><div class="bmain"><div class="ico">${esc(l.icon||'📝')}</div><h1>${esc(l.reviewTitle||l.name)}</h1></div></div>`
-  +(topics.length?topics.map(t=>`<section class="topic">${t.title?`<h2>${esc(t.title)}</h2>`:''}<div class="lrows ${col}">${rows(t)}</div></section>`).join(''):'<div class="empty">Chưa có bài nào.</div>');
+  const nLs=topics.reduce((a,t)=>a+((t.lessons||[]).length),0);
+  const rows=t=>(t.lessons||[]).map((s,n)=>`<div class="lrow" style="--i:${n}"><span class="lnum">${esc(s.nums)}</span><span class="lname">${esc(s.name)}</span><div class="lbtns">${btn(s.lessonUrl,'les','Bài học')}${btn(s.reviewUrl,'rev','Ôn tập',gi+'/'+pi+'/'+li)}</div></div>`).join('')||'<div class="empty">Chưa có bài nào.</div>';
+  document.getElementById('app').innerHTML=`<div class="navrow"><a class="back" href="#/">← Quay lại</a>${doc?`<a class="back" href="${esc(doc)}" target="_blank" rel="noopener">📄 Tài liệu</a>`:''}${extraLinks(l).map(x=>`<a class="back" href="${esc(safeUrl(x.url))}"${/^https?:/i.test(x.url)?' target="_blank" rel="noopener"':''}>${esc(x.icon||'')} ${esc(x.label||'Mở')}</a>`).join('')}</div>
+    <div class="hero-ol ${col}"><span class="dots"></span><div class="hico">${esc(l.icon||'📝')}</div><div class="htxt"><span class="hkick">Bài học</span><h1>${esc(l.reviewTitle||l.name)}</h1>${nLs?`<p>${topics.length>1?topics.length+' chủ đề · ':''}${nLs} bài – chọn một bài để bắt đầu nhé!</p>`:''}</div></div>`
+  +(topics.length?topics.map(t=>`<section class="topic ${col}">${t.title?`<h2><span class="tbar"></span><span class="tt">${esc(t.title)}</span><small>${(t.lessons||[]).length} bài</small></h2>`:''}<div class="lrows ${col}">${rows(t)}</div></section>`).join(''):'<div class="empty">Chưa có bài nào.</div>');
 }
 
 function setBrand(){
+  document.getElementById('foot').innerHTML=(Array.isArray(D.footer)&&D.footer.length?D.footer:['Được tạo với sự hỗ trợ của AI']).map(esc).join('<br>');
   document.getElementById('siteIcon').textContent=D.siteIcon||'';
   document.getElementById('siteTitle').textContent=D.siteTitle||'';
   document.title=D.siteTitle||'Trang chủ';
@@ -98,5 +136,67 @@ sc.onload=()=>{D=window.SITE_DATA;route()};
 sc.onerror=()=>document.getElementById('app').innerHTML='<div class="empty">Không tải được dữ liệu (data.js).</div>';
 document.body.appendChild(sc);
 </script>
+<script>
+// ---------- Hoa mai, hoa đào rơi (bấm vào bông hoa thì cánh bung ra) ----------
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const ICONS=['🧧','🏮','🧨','🍊','🐐'];
+  const cv=document.createElement('canvas');cv.id='tet';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  const cx=cv.getContext('2d'),rnd=(a,b)=>a+Math.random()*(b-a);
+  let W,H,F=[],S=[],last=performance.now();
+  const petal=(g,col,edge)=>{g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-30,-14,-20,-46,0,-36);g.bezierCurveTo(20,-46,30,-14,0,0);g.fillStyle=col;g.fill();g.strokeStyle=edge;g.lineWidth=2;g.stroke()};
+  // vẽ sẵn 1 bông 5 cánh rồi chỉ việc dán lại nên chạy nhẹ
+  const flower=(col,edge,mid)=>{
+    const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.translate(48,48);
+    for(let k=0;k<5;k++){petal(g,col,edge);g.rotate(Math.PI*2/5)}
+    g.fillStyle=mid;g.beginPath();g.arc(0,0,8,0,6.29);g.fill();
+    return c;
+  };
+  const KIND=[{img:flower('#ffd21f','#e59a00','#c2410c'),col:'#ffd21f',edge:'#e59a00'},   // hoa mai
+              {img:flower('#ff9ebb','#e35d86','#be185d'),col:'#ff9ebb',edge:'#e35d86'}];  // hoa đào
+  // t: 'f' = bông hoa, 'd' = cánh hoa rời, 'i' = icon Tết
+  const make=(t,anywhere)=>({t,k:KIND[Math.random()<.5?0:1],
+    x:rnd(0,W),y:anywhere?rnd(0,H):-30,
+    r:t==='i'?rnd(16,22):t==='f'?rnd(9,13):rnd(8,11),
+    v:rnd(25,55),sway:rnd(10,35),ph:rnd(0,6.28),rot:rnd(0,6.28),vr:rnd(-.7,.7),a:rnd(.7,.95),dx:0,
+    ch:ICONS[Math.floor(Math.random()*ICONS.length)]});
+  function fit(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+  fit();addEventListener('resize',fit);
+  const small=W<700,add=(t,n)=>{for(let k=0;k<n;k++)F.push(make(t,true))};
+  add('f',small?6:12);add('d',small?8:16);
+  const drawPetal=(k,size)=>{cx.save();cx.scale(size/40,size/40);cx.translate(0,20);petal(cx,k.col,k.edge);cx.restore()};
+  document.addEventListener('pointerdown',e=>{
+    if(e.target.closest&&e.target.closest('a,button,.topbar,.level,.lrow,.lookup,.k12,.guide,.empty,.hero-ol'))return;
+    let hit=-1,best=12;
+    F.forEach((f,n)=>{if(f.t==='i')return;const d=Math.hypot(e.clientX-f.dx,e.clientY-f.y)-f.r;if(d<=best){best=d;hit=n}});
+    if(hit<0)return;
+    const f=F[hit];
+    for(let n=0;n<10;n++){const g=n*Math.PI/5+rnd(-.2,.2),s=rnd(50,160);S.push({k:f.k,x:f.dx,y:f.y,vx:Math.cos(g)*s,vy:Math.sin(g)*s,g,vr:rnd(-8,8),life:1})}
+    F[hit]=make(f.t,false);
+  },true);
+  function frame(now){
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    cx.clearRect(0,0,W,H);
+    F.forEach((f,n)=>{
+      f.y+=f.v*dt;f.ph+=dt;f.rot+=f.vr*dt;
+      if(f.y>H+30)f=F[n]=make(f.t,false);
+      f.dx=f.x+Math.sin(f.ph)*f.sway;
+      cx.save();cx.globalAlpha=f.a;cx.translate(f.dx,f.y);
+      if(f.t==='i'){cx.rotate(Math.sin(f.ph*.8)*.3);cx.font=f.r+'px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#000';cx.fillText(f.ch,0,0)}
+      else{cx.rotate(f.rot);if(f.t==='f')cx.drawImage(f.k.img,-f.r,-f.r,f.r*2,f.r*2);else drawPetal(f.k,f.r)}
+      cx.restore();
+    });
+    S=S.filter(p=>{
+      p.life-=dt*1.4;if(p.life<=0)return false;
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt;p.g+=p.vr*dt;
+      cx.save();cx.globalAlpha=p.life;cx.translate(p.x,p.y);cx.rotate(p.g);drawPetal(p.k,10);cx.restore();
+      return true;
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="nav.js"></script>
 </body>
 </html>
